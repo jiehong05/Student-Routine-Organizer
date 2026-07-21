@@ -840,6 +840,99 @@ button:focus-visible {
 }
 
 /* ========================================
+   Admin
+   ======================================== */
+.admin-page {
+    background: var(--fittrack-light);
+}
+
+.admin-hero-section {
+    background: #ffffff;
+    border-bottom: 1px solid var(--fittrack-border);
+}
+
+.admin-intro {
+    color: var(--fittrack-muted);
+    font-size: 1.05rem;
+    line-height: 1.75;
+    max-width: 640px;
+}
+
+.admin-stat-card,
+.admin-panel-card {
+    background: #ffffff;
+    border: 1px solid var(--fittrack-border);
+    border-radius: 1.1rem;
+    box-shadow: 0 0.5rem 1.5rem rgba(20, 33, 61, 0.04);
+}
+
+.admin-stat-card {
+    padding: 1.5rem;
+}
+
+.admin-stat-icon {
+    align-items: center;
+    background: var(--fittrack-green-soft);
+    border-radius: 0.8rem;
+    color: var(--fittrack-green);
+    display: inline-flex;
+    height: 2.9rem;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+    width: 2.9rem;
+}
+
+.admin-stat-label,
+.admin-field-label {
+    color: var(--fittrack-muted);
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.admin-stat-card strong {
+    color: var(--fittrack-ink);
+    display: block;
+    font-size: 2rem;
+    margin-top: 0.45rem;
+}
+
+.admin-panel-card {
+    padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.admin-field-label {
+    margin-bottom: 0.35rem;
+}
+
+.admin-users-table {
+    --bs-table-bg: transparent;
+    color: var(--fittrack-muted);
+    min-width: 700px;
+}
+
+.admin-users-table thead th {
+    border-bottom-color: var(--fittrack-border);
+    color: var(--fittrack-muted);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.admin-users-table tbody th,
+.admin-users-table tbody td {
+    border-bottom-color: var(--fittrack-border);
+    padding-bottom: 1rem;
+    padding-top: 1rem;
+}
+
+.admin-users-table tbody th {
+    color: var(--fittrack-ink);
+}
+
+/* ========================================
    Responsive
    ======================================== */
 @media (max-width: 991.98px) {

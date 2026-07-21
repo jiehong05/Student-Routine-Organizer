@@ -36,6 +36,20 @@ function require_authentication(): void
     }
 }
 
+function require_admin(): void
+{
+    if (!is_authenticated()) {
+        set_flash('danger', 'Please login to continue.');
+        set_open_modal('loginModal');
+        redirect('index.php');
+    }
+
+    if (current_user()['role'] !== 'admin') {
+        set_flash('danger', 'You do not have permission to access the Admin Panel.');
+        redirect('dashboard.php');
+    }
+}
+
 function require_guest(): void
 {
     if (is_authenticated()) {

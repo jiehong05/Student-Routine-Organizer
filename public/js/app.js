@@ -191,6 +191,23 @@ document.addEventListener('DOMContentLoaded', () => {
     addExerciseModal?.addEventListener('shown.bs.modal', updateExerciseDurationPreview);
     updateExerciseDurationPreview();
 
+    const deleteUserModal = document.querySelector('#deleteUserModal');
+    deleteUserModal?.addEventListener('show.bs.modal', (event) => {
+        const trigger = event.relatedTarget;
+        const userId = trigger?.dataset.userId ?? '';
+        const userName = trigger?.dataset.userName ?? 'this user';
+        const userIdField = deleteUserModal.querySelector('#deleteUserId');
+        const userNameField = deleteUserModal.querySelector('#deleteUserName');
+
+        if (userIdField) {
+            userIdField.value = userId;
+        }
+
+        if (userNameField) {
+            userNameField.textContent = userName;
+        }
+    });
+
     const openModalId = document.body.dataset.openModal;
     const openModal = openModalId ? document.getElementById(openModalId) : null;
 
