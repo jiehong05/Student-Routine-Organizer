@@ -28,6 +28,14 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    document.querySelectorAll('[data-dashboard-link]').forEach((link) => {
+        link.addEventListener('click', () => {
+            if (navigation?.classList.contains('show') && window.bootstrap) {
+                window.bootstrap.Collapse.getOrCreateInstance(navigation).hide();
+            }
+        });
+    });
+
     if ('IntersectionObserver' in window && sections.length > 0) {
         const observer = new IntersectionObserver((entries) => {
             const visibleSection = entries
@@ -45,6 +53,22 @@ document.addEventListener('DOMContentLoaded', () => {
     const loginForm = document.querySelector('#loginForm');
     const loginUiButton = document.querySelector('#loginUiButton');
     const loginFields = loginForm ? [...loginForm.querySelectorAll('input[type="email"], input[type="password"]')] : [];
+    const registerForm = document.querySelector('#registerForm');
+    const registerUiButton = document.querySelector('#registerUiButton');
+    const registerFields = registerForm ? [...registerForm.querySelectorAll('input[required]')] : [];
+
+    const updatePasswordConfirmationValidity = () => {
+        const password = document.querySelector('#registerPassword');
+        const confirmation = document.querySelector('#registerPasswordConfirmation');
+
+        if (!password || !confirmation) {
+            return;
+        }
+
+        confirmation.setCustomValidity(
+            confirmation.value && confirmation.value !== password.value ? 'Passwords do not match.' : '',
+        );
+    };
 
     const updateFieldValidation = (field) => {
         const isValid = field.checkValidity() && field.value.trim() !== '';
@@ -65,7 +89,63 @@ document.addEventListener('DOMContentLoaded', () => {
         loginFields.forEach((field) => updateFieldValidation(field));
     });
 
-    document.querySelectorAll('[data-placeholder-link]').forEach((link) => {
-        link.addEventListener('click', (event) => event.preventDefault());
+    const validateRegisterFields = () => {
+        updatePasswordConfirmationValidity();
+        registerFields.forEach((field) => updateFieldValidation(field));
+    };
+
+    registerFields.forEach((field) => {
+        field.addEventListener('blur', () => {
+            updatePasswordConfirmationValidity();
+            updateFieldValidation(field);
+        });
+        field.addEventListener('input', () => {
+            updatePasswordConfirmationValidity();
+            if (field.classList.contains('is-invalid') || field.value.trim() !== '') {
+                updateFieldValidation(field);
+            }
+        });
+    });
+
+    registerUiButton?.addEventListener('click', validateRegisterFields);
+
+    document.querySelectorAll('[data-password-toggle]').forEach((toggle) => {
+        toggle.addEventListener('click', () => {
+            const field = document.getElementById(toggle.dataset.passwordToggle);
+            const icon = toggle.querySelector('i');
+
+            if (!field || !icon) {
+                return;
+            }
+
+            const shouldShowPassword = field.type === 'password';
+            field.type = shouldShowPassword ? 'text' : 'password';
+            icon.classList.toggle('bi-eye', !shouldShowPassword);
+            icon.classList.toggle('bi-eye-slash', shouldShowPassword);
+            toggle.setAttribute('aria-label', shouldShowPassword ? 'Hide password' : 'Show password');
+        });
+    });
+
+    document.querySelectorAll('[data-modal-switch-target]').forEach((link) => {
+        link.addEventListener('click', (event) => {
+            event.preventDefault();
+
+            const currentModal = link.closest('.modal');
+            const targetSelector = link.dataset.modalSwitchTarget;
+            const targetModal = document.querySelector(targetSelector);
+
+            if (!targetModal || !window.bootstrap) {
+                return;
+            }
+
+            const showTargetModal = () => window.bootstrap.Modal.getOrCreateInstance(targetModal).show();
+
+            if (currentModal) {
+                currentModal.addEventListener('hidden.bs.modal', showTargetModal, { once: true });
+                window.bootstrap.Modal.getOrCreateInstance(currentModal).hide();
+            } else {
+                showTargetModal();
+            }
+        });
     });
 });

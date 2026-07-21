@@ -112,7 +112,87 @@
                     <button class="btn btn-primary btn-lg w-100 login-submit-button" type="button" id="loginUiButton" data-bs-dismiss="modal">Login <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></button>
                 </form>
 
-                <p class="text-center text-secondary small mt-4 mb-0">New to FitTrack? <a class="login-placeholder-link fw-semibold" href="#register" data-placeholder-link>Register now</a></p>
+                <p class="text-center text-secondary small mt-4 mb-0">New to FitTrack? <a class="login-placeholder-link fw-semibold" href="#registerModal" data-modal-switch-target="#registerModal">Register now</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+        <div class="modal-content login-modal-content register-modal-content">
+            <div class="modal-header border-0 px-4 px-sm-5 pt-4 pt-sm-5">
+                <div>
+                    <span class="login-modal-icon"><i class="bi bi-person-plus" aria-hidden="true"></i></span>
+                    <h2 class="modal-title h3 fw-bold mt-3 mb-1" id="registerModalLabel">Create your FitTrack account</h2>
+                    <p class="text-secondary mb-0">Set up your profile and make every movement count.</p>
+                </div>
+                <button type="button" class="btn-close align-self-start" data-bs-dismiss="modal" aria-label="Close register modal"></button>
+            </div>
+            <div class="modal-body px-4 px-sm-5 pb-4 pb-sm-5">
+                <form id="registerForm" novalidate>
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label" for="registerFullName">Full name</label>
+                            <div class="input-group login-input-group">
+                                <span class="input-group-text" aria-hidden="true"><i class="bi bi-person"></i></span>
+                                <input class="form-control" type="text" id="registerFullName" name="fullName" placeholder="Your full name" autocomplete="name" required>
+                                <div class="invalid-feedback">Please enter your full name.</div>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label" for="registerEmail">Email address</label>
+                            <div class="input-group login-input-group">
+                                <span class="input-group-text" aria-hidden="true"><i class="bi bi-envelope"></i></span>
+                                <input class="form-control" type="email" id="registerEmail" name="email" placeholder="you@example.com" autocomplete="email" required>
+                                <div class="invalid-feedback">Please enter a valid email address.</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label" for="registerPassword">Password</label>
+                            <div class="input-group login-input-group password-input-group">
+                                <span class="input-group-text" aria-hidden="true"><i class="bi bi-lock"></i></span>
+                                <input class="form-control" type="password" id="registerPassword" name="password" placeholder="Create a password" autocomplete="new-password" required minlength="8">
+                                <button class="btn password-toggle" type="button" data-password-toggle="registerPassword" aria-label="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button>
+                                <div class="invalid-feedback">Use at least 8 characters.</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label" for="registerPasswordConfirmation">Confirm password</label>
+                            <div class="input-group login-input-group password-input-group">
+                                <span class="input-group-text" aria-hidden="true"><i class="bi bi-shield-check"></i></span>
+                                <input class="form-control" type="password" id="registerPasswordConfirmation" name="passwordConfirmation" placeholder="Repeat your password" autocomplete="new-password" required minlength="8">
+                                <button class="btn password-toggle" type="button" data-password-toggle="registerPasswordConfirmation" aria-label="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button>
+                                <div class="invalid-feedback">Passwords must match.</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label" for="registerHeight">Height (cm)</label>
+                            <div class="input-group login-input-group">
+                                <span class="input-group-text" aria-hidden="true"><i class="bi bi-rulers"></i></span>
+                                <input class="form-control" type="number" id="registerHeight" name="height" placeholder="e.g. 175" min="1" step="0.1" required>
+                                <div class="invalid-feedback">Please enter your height.</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label" for="registerWeight">Weight (kg)</label>
+                            <div class="input-group login-input-group">
+                                <span class="input-group-text" aria-hidden="true"><i class="bi bi-speedometer2"></i></span>
+                                <input class="form-control" type="number" id="registerWeight" name="weight" placeholder="e.g. 70" min="1" step="0.1" required>
+                                <div class="invalid-feedback">Please enter your weight.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary btn-lg w-100 login-submit-button mt-4" type="button" id="registerUiButton" data-bs-dismiss="modal">Register <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></button>
+                </form>
+
+                <p class="text-center text-secondary small mt-4 mb-0">Already have an account? <a class="login-placeholder-link fw-semibold" href="#loginModal" data-modal-switch-target="#loginModal">Login</a></p>
             </div>
         </div>
     </div>

@@ -32,7 +32,7 @@
 
                     <div class="d-flex flex-column flex-lg-row gap-2">
                         <button class="btn btn-link nav-action" type="button" data-bs-toggle="modal" data-bs-target="#loginModal">Login</button>
-                        <a class="btn btn-primary px-4" href="#register">Register</a>
+                        <button class="btn btn-primary px-4" type="button" data-bs-toggle="modal" data-bs-target="#registerModal">Register</button>
                     </div>
                 </div>
             </div>
