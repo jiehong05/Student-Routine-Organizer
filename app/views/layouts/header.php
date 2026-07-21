@@ -39,7 +39,7 @@ $brandUrl = $authenticated ? 'dashboard.php' : 'index.php';
                     <?php if ($authenticated): ?>
                         <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
                             <li class="nav-item"><a class="nav-link <?= ($activePage ?? '') === 'dashboard' ? 'active' : '' ?>" <?= ($activePage ?? '') === 'dashboard' ? 'aria-current="page"' : '' ?> href="dashboard.php" data-dashboard-link>Dashboard</a></li>
-                            <li class="nav-item"><a class="nav-link" href="#exercise" data-dashboard-link>Exercise</a></li>
+                            <li class="nav-item"><a class="nav-link" href="dashboard.php#exercise" data-dashboard-link>Exercise</a></li>
                             <li class="nav-item"><a class="nav-link <?= ($activePage ?? '') === 'profile' ? 'active' : '' ?>" <?= ($activePage ?? '') === 'profile' ? 'aria-current="page"' : '' ?> href="profile.php" data-dashboard-link>Profile</a></li>
                             <li class="nav-item"><a class="nav-link" href="#share" data-dashboard-link>Share</a></li>
                         </ul>

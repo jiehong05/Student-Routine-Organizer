@@ -34,6 +34,7 @@ CREATE TABLE IF NOT EXISTS exercises (
         'Swimming',
         'Gym',
         'Yoga',
+        'Other',
         'Hiking',
         'Badminton',
         'Football',

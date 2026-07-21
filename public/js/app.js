@@ -158,6 +158,39 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    const exerciseForm = document.querySelector('#exerciseForm');
+    const addExerciseModal = document.querySelector('#addExerciseModal');
+    const exerciseStartTime = document.querySelector('#exerciseStartTime');
+    const exerciseEndTime = document.querySelector('#exerciseEndTime');
+    const exerciseDurationPreview = document.querySelector('#exerciseDurationPreview');
+
+    const updateExerciseDurationPreview = () => {
+        if (!exerciseStartTime || !exerciseEndTime || !exerciseDurationPreview) {
+            return;
+        }
+
+        if (!exerciseStartTime.value || !exerciseEndTime.value) {
+            exerciseDurationPreview.textContent = 'Duration will be calculated automatically.';
+            return;
+        }
+
+        const [startHour, startMinute] = exerciseStartTime.value.split(':').map(Number);
+        const [endHour, endMinute] = exerciseEndTime.value.split(':').map(Number);
+        const duration = ((endHour * 60) + endMinute) - ((startHour * 60) + startMinute);
+
+        exerciseDurationPreview.textContent = duration > 0
+            ? `Estimated duration: ${duration} minute${duration === 1 ? '' : 's'}`
+            : 'End time must be later than start time.';
+    };
+
+    [exerciseStartTime, exerciseEndTime].forEach((field) => {
+        field?.addEventListener('input', updateExerciseDurationPreview);
+        field?.addEventListener('change', updateExerciseDurationPreview);
+    });
+
+    addExerciseModal?.addEventListener('shown.bs.modal', updateExerciseDurationPreview);
+    updateExerciseDurationPreview();
+
     const openModalId = document.body.dataset.openModal;
     const openModal = openModalId ? document.getElementById(openModalId) : null;
 

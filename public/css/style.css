@@ -331,6 +331,25 @@ button:focus-visible {
     padding-bottom: 0;
 }
 
+.exercise-duration-preview {
+    background: var(--fittrack-green-soft);
+    border-radius: 0.75rem;
+    color: var(--fittrack-green);
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 0.8rem 1rem;
+}
+
+.exercise-duration-preview i {
+    color: var(--fittrack-blue);
+}
+
+.exercise-records-empty {
+    color: var(--fittrack-muted);
+    padding: 2rem 1rem !important;
+    text-align: center;
+}
+
 .chart-placeholder {
     align-items: center;
     background: linear-gradient(180deg, var(--fittrack-light), #ffffff);
