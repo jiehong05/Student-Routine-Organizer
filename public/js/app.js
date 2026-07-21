@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const loginFields = loginForm ? [...loginForm.querySelectorAll('input[type="email"], input[type="password"]')] : [];
     const registerForm = document.querySelector('#registerForm');
     const registerUiButton = document.querySelector('#registerUiButton');
-    const registerFields = registerForm ? [...registerForm.querySelectorAll('input[required]')] : [];
+    const registerFields = registerForm ? [...registerForm.querySelectorAll('input[required], select[required]')] : [];
 
     const updatePasswordConfirmationValidity = () => {
         const password = document.querySelector('#registerPassword');
@@ -71,7 +71,16 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const updateFieldValidation = (field) => {
-        const isValid = field.checkValidity() && field.value.trim() !== '';
+        const isEmpty = field.value.trim() === '';
+        const isValid = field.checkValidity() && !isEmpty;
+        const feedback = field.closest('.input-group')?.querySelector('.invalid-feedback');
+
+        if (feedback && field.type === 'email') {
+            feedback.textContent = isEmpty
+                ? 'Please enter your email address.'
+                : 'Please enter a valid email address.';
+        }
+
         field.classList.toggle('is-valid', isValid);
         field.classList.toggle('is-invalid', !isValid);
     };
@@ -148,4 +157,11 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+
+    const openModalId = document.body.dataset.openModal;
+    const openModal = openModalId ? document.getElementById(openModalId) : null;
+
+    if (openModal && window.bootstrap) {
+        window.bootstrap.Modal.getOrCreateInstance(openModal).show();
+    }
 });

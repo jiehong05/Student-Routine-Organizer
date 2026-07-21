@@ -1,3 +1,18 @@
+<?php
+
+$flashMessage = $flash['message'] ?? '';
+$flashType = $flash['type'] ?? 'danger';
+$loginEmail = $oldInput['email'] ?? '';
+$registerFirstName = $oldInput['first_name'] ?? '';
+$registerLastName = $oldInput['last_name'] ?? '';
+$registerEmail = $oldInput['email'] ?? '';
+$registerGender = $oldInput['gender'] ?? '';
+$registerDateOfBirth = $oldInput['date_of_birth'] ?? '';
+$registerHeight = $oldInput['height'] ?? '';
+$registerWeight = $oldInput['weight'] ?? '';
+$registerTargetWeight = $oldInput['target_weight'] ?? '';
+
+?>
 <main>
     <section class="hero-section" id="about">
         <div class="container">
@@ -82,22 +97,30 @@
                 <button type="button" class="btn-close align-self-start" data-bs-dismiss="modal" aria-label="Close login modal"></button>
             </div>
             <div class="modal-body px-4 px-sm-5 pb-4 pb-sm-5">
-                <form id="loginForm" novalidate>
+                <?php if ($openModal === 'loginModal' && $flashMessage !== ''): ?>
+                    <div class="alert alert-<?= htmlspecialchars($flashType, ENT_QUOTES, 'UTF-8') ?>" role="alert">
+                        <?= nl2br(htmlspecialchars($flashMessage, ENT_QUOTES, 'UTF-8')) ?>
+                    </div>
+                <?php endif; ?>
+
+                <form id="loginForm" action="index.php" method="post" novalidate>
+                    <input type="hidden" name="action" value="login">
                     <div class="mb-3">
                         <label class="form-label" for="loginEmail">Email address</label>
                         <div class="input-group login-input-group">
                             <span class="input-group-text" aria-hidden="true"><i class="bi bi-envelope"></i></span>
-                            <input class="form-control" type="email" id="loginEmail" name="email" placeholder="you@example.com" autocomplete="email" required>
-                            <div class="invalid-feedback">Please enter a valid email address.</div>
+                            <input class="form-control <?= isset($validationErrors['email']) && $openModal === 'loginModal' ? 'is-invalid' : '' ?>" type="email" id="loginEmail" name="email" value="<?= htmlspecialchars($loginEmail, ENT_QUOTES, 'UTF-8') ?>" placeholder="you@example.com" autocomplete="email" required>
+                            <div class="invalid-feedback"><?= htmlspecialchars($validationErrors['email'] ?? 'Please enter your email address.', ENT_QUOTES, 'UTF-8') ?></div>
                         </div>
                     </div>
 
                     <div class="mb-3">
                         <label class="form-label" for="loginPassword">Password</label>
-                        <div class="input-group login-input-group">
+                        <div class="input-group login-input-group password-input-group">
                             <span class="input-group-text" aria-hidden="true"><i class="bi bi-lock"></i></span>
-                            <input class="form-control" type="password" id="loginPassword" name="password" placeholder="Enter your password" autocomplete="current-password" required minlength="8">
-                            <div class="invalid-feedback">Please enter your password.</div>
+                            <input class="form-control <?= isset($validationErrors['password']) && $openModal === 'loginModal' ? 'is-invalid' : '' ?>" type="password" id="loginPassword" name="password" placeholder="Enter your password" autocomplete="current-password" required minlength="8">
+                            <button class="btn password-toggle" type="button" data-password-toggle="loginPassword" aria-label="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button>
+                            <div class="invalid-feedback"><?= htmlspecialchars($validationErrors['password'] ?? 'Please enter your password.', ENT_QUOTES, 'UTF-8') ?></div>
                         </div>
                     </div>
 
@@ -109,7 +132,7 @@
                         <a class="login-placeholder-link" href="#forgot-password" data-placeholder-link>Forgot password?</a>
                     </div>
 
-                    <button class="btn btn-primary btn-lg w-100 login-submit-button" type="button" id="loginUiButton" data-bs-dismiss="modal">Login <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></button>
+                    <button class="btn btn-primary btn-lg w-100 login-submit-button" type="submit" id="loginUiButton">Login <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></button>
                 </form>
 
                 <p class="text-center text-secondary small mt-4 mb-0">New to FitTrack? <a class="login-placeholder-link fw-semibold" href="#registerModal" data-modal-switch-target="#registerModal">Register now</a></p>
@@ -130,14 +153,30 @@
                 <button type="button" class="btn-close align-self-start" data-bs-dismiss="modal" aria-label="Close register modal"></button>
             </div>
             <div class="modal-body px-4 px-sm-5 pb-4 pb-sm-5">
-                <form id="registerForm" novalidate>
+                <?php if ($openModal === 'registerModal' && $flashMessage !== ''): ?>
+                    <div class="alert alert-<?= htmlspecialchars($flashType, ENT_QUOTES, 'UTF-8') ?>" role="alert">
+                        <?= nl2br(htmlspecialchars($flashMessage, ENT_QUOTES, 'UTF-8')) ?>
+                    </div>
+                <?php endif; ?>
+
+                <form id="registerForm" action="index.php" method="post" novalidate>
+                    <input type="hidden" name="action" value="register">
                     <div class="row g-3">
-                        <div class="col-12">
-                            <label class="form-label" for="registerFullName">Full name</label>
+                        <div class="col-md-6">
+                            <label class="form-label" for="registerFirstName">First name</label>
                             <div class="input-group login-input-group">
                                 <span class="input-group-text" aria-hidden="true"><i class="bi bi-person"></i></span>
-                                <input class="form-control" type="text" id="registerFullName" name="fullName" placeholder="Your full name" autocomplete="name" required>
-                                <div class="invalid-feedback">Please enter your full name.</div>
+                                <input class="form-control <?= isset($validationErrors['first_name']) && $openModal === 'registerModal' ? 'is-invalid' : '' ?>" type="text" id="registerFirstName" name="first_name" value="<?= htmlspecialchars($registerFirstName, ENT_QUOTES, 'UTF-8') ?>" placeholder="Your first name" autocomplete="given-name" required>
+                                <div class="invalid-feedback"><?= htmlspecialchars($validationErrors['first_name'] ?? 'Please enter your first name.', ENT_QUOTES, 'UTF-8') ?></div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label" for="registerLastName">Last name</label>
+                            <div class="input-group login-input-group">
+                                <span class="input-group-text" aria-hidden="true"><i class="bi bi-person"></i></span>
+                                <input class="form-control <?= isset($validationErrors['last_name']) && $openModal === 'registerModal' ? 'is-invalid' : '' ?>" type="text" id="registerLastName" name="last_name" value="<?= htmlspecialchars($registerLastName, ENT_QUOTES, 'UTF-8') ?>" placeholder="Your last name" autocomplete="family-name" required>
+                                <div class="invalid-feedback"><?= htmlspecialchars($validationErrors['last_name'] ?? 'Please enter your last name.', ENT_QUOTES, 'UTF-8') ?></div>
                             </div>
                         </div>
 
@@ -145,8 +184,8 @@
                             <label class="form-label" for="registerEmail">Email address</label>
                             <div class="input-group login-input-group">
                                 <span class="input-group-text" aria-hidden="true"><i class="bi bi-envelope"></i></span>
-                                <input class="form-control" type="email" id="registerEmail" name="email" placeholder="you@example.com" autocomplete="email" required>
-                                <div class="invalid-feedback">Please enter a valid email address.</div>
+                            <input class="form-control <?= isset($validationErrors['email']) && $openModal === 'registerModal' ? 'is-invalid' : '' ?>" type="email" id="registerEmail" name="email" value="<?= htmlspecialchars($registerEmail, ENT_QUOTES, 'UTF-8') ?>" placeholder="you@example.com" autocomplete="email" required>
+                            <div class="invalid-feedback"><?= htmlspecialchars($validationErrors['email'] ?? 'Please enter your email address.', ENT_QUOTES, 'UTF-8') ?></div>
                             </div>
                         </div>
 
@@ -154,9 +193,9 @@
                             <label class="form-label" for="registerPassword">Password</label>
                             <div class="input-group login-input-group password-input-group">
                                 <span class="input-group-text" aria-hidden="true"><i class="bi bi-lock"></i></span>
-                                <input class="form-control" type="password" id="registerPassword" name="password" placeholder="Create a password" autocomplete="new-password" required minlength="8">
+                                <input class="form-control <?= isset($validationErrors['password']) && $openModal === 'registerModal' ? 'is-invalid' : '' ?>" type="password" id="registerPassword" name="password" placeholder="Create a password" autocomplete="new-password" required minlength="8">
                                 <button class="btn password-toggle" type="button" data-password-toggle="registerPassword" aria-label="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button>
-                                <div class="invalid-feedback">Use at least 8 characters.</div>
+                                <div class="invalid-feedback"><?= htmlspecialchars($validationErrors['password'] ?? 'Password must be at least 8 characters.', ENT_QUOTES, 'UTF-8') ?></div>
                             </div>
                         </div>
 
@@ -164,32 +203,63 @@
                             <label class="form-label" for="registerPasswordConfirmation">Confirm password</label>
                             <div class="input-group login-input-group password-input-group">
                                 <span class="input-group-text" aria-hidden="true"><i class="bi bi-shield-check"></i></span>
-                                <input class="form-control" type="password" id="registerPasswordConfirmation" name="passwordConfirmation" placeholder="Repeat your password" autocomplete="new-password" required minlength="8">
+                                <input class="form-control <?= isset($validationErrors['password_confirmation']) && $openModal === 'registerModal' ? 'is-invalid' : '' ?>" type="password" id="registerPasswordConfirmation" name="password_confirmation" placeholder="Repeat your password" autocomplete="new-password" required minlength="8">
                                 <button class="btn password-toggle" type="button" data-password-toggle="registerPasswordConfirmation" aria-label="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button>
-                                <div class="invalid-feedback">Passwords must match.</div>
+                                <div class="invalid-feedback"><?= htmlspecialchars($validationErrors['password_confirmation'] ?? 'Passwords must match.', ENT_QUOTES, 'UTF-8') ?></div>
                             </div>
                         </div>
 
                         <div class="col-md-6">
+                            <label class="form-label" for="registerGender">Gender</label>
+                            <div class="input-group login-input-group">
+                                <span class="input-group-text" aria-hidden="true"><i class="bi bi-gender-ambiguous"></i></span>
+                                <select class="form-select <?= isset($validationErrors['gender']) && $openModal === 'registerModal' ? 'is-invalid' : '' ?>" id="registerGender" name="gender" required>
+                                    <option value="" <?= $registerGender === '' ? 'selected' : '' ?>>Select your gender</option>
+                                    <option value="Female" <?= $registerGender === 'Female' ? 'selected' : '' ?>>Female</option>
+                                    <option value="Male" <?= $registerGender === 'Male' ? 'selected' : '' ?>>Male</option>
+                                </select>
+                                <div class="invalid-feedback"><?= htmlspecialchars($validationErrors['gender'] ?? 'Please select your gender.', ENT_QUOTES, 'UTF-8') ?></div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label" for="registerDateOfBirth">Date of birth</label>
+                            <div class="input-group login-input-group">
+                                <span class="input-group-text" aria-hidden="true"><i class="bi bi-calendar3"></i></span>
+                                <input class="form-control <?= isset($validationErrors['date_of_birth']) && $openModal === 'registerModal' ? 'is-invalid' : '' ?>" type="date" id="registerDateOfBirth" name="date_of_birth" value="<?= htmlspecialchars($registerDateOfBirth, ENT_QUOTES, 'UTF-8') ?>" required>
+                                <div class="invalid-feedback"><?= htmlspecialchars($validationErrors['date_of_birth'] ?? 'Please enter your date of birth.', ENT_QUOTES, 'UTF-8') ?></div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
                             <label class="form-label" for="registerHeight">Height (cm)</label>
                             <div class="input-group login-input-group">
                                 <span class="input-group-text" aria-hidden="true"><i class="bi bi-rulers"></i></span>
-                                <input class="form-control" type="number" id="registerHeight" name="height" placeholder="e.g. 175" min="1" step="0.1" required>
-                                <div class="invalid-feedback">Please enter your height.</div>
+                                <input class="form-control <?= isset($validationErrors['height']) && $openModal === 'registerModal' ? 'is-invalid' : '' ?>" type="number" id="registerHeight" name="height" value="<?= htmlspecialchars($registerHeight, ENT_QUOTES, 'UTF-8') ?>" placeholder="e.g. 175" min="1" step="0.1" required>
+                                <div class="invalid-feedback"><?= htmlspecialchars($validationErrors['height'] ?? 'Please enter a positive height.', ENT_QUOTES, 'UTF-8') ?></div>
                             </div>
                         </div>
 
-                        <div class="col-md-6">
+                        <div class="col-md-4">
                             <label class="form-label" for="registerWeight">Weight (kg)</label>
                             <div class="input-group login-input-group">
                                 <span class="input-group-text" aria-hidden="true"><i class="bi bi-speedometer2"></i></span>
-                                <input class="form-control" type="number" id="registerWeight" name="weight" placeholder="e.g. 70" min="1" step="0.1" required>
-                                <div class="invalid-feedback">Please enter your weight.</div>
+                                <input class="form-control <?= isset($validationErrors['weight']) && $openModal === 'registerModal' ? 'is-invalid' : '' ?>" type="number" id="registerWeight" name="weight" value="<?= htmlspecialchars($registerWeight, ENT_QUOTES, 'UTF-8') ?>" placeholder="e.g. 70" min="1" step="0.1" required>
+                                <div class="invalid-feedback"><?= htmlspecialchars($validationErrors['weight'] ?? 'Please enter a positive weight.', ENT_QUOTES, 'UTF-8') ?></div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label" for="registerTargetWeight">Target weight (kg)</label>
+                            <div class="input-group login-input-group">
+                                <span class="input-group-text" aria-hidden="true"><i class="bi bi-bullseye"></i></span>
+                                <input class="form-control <?= isset($validationErrors['target_weight']) && $openModal === 'registerModal' ? 'is-invalid' : '' ?>" type="number" id="registerTargetWeight" name="target_weight" value="<?= htmlspecialchars($registerTargetWeight, ENT_QUOTES, 'UTF-8') ?>" placeholder="Optional" min="1" step="0.1">
+                                <div class="invalid-feedback"><?= htmlspecialchars($validationErrors['target_weight'] ?? 'Please enter a positive target weight.', ENT_QUOTES, 'UTF-8') ?></div>
                             </div>
                         </div>
                     </div>
 
-                    <button class="btn btn-primary btn-lg w-100 login-submit-button mt-4" type="button" id="registerUiButton" data-bs-dismiss="modal">Register <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></button>
+                    <button class="btn btn-primary btn-lg w-100 login-submit-button mt-4" type="submit" id="registerUiButton">Register <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></button>
                 </form>
 
                 <p class="text-center text-secondary small mt-4 mb-0">Already have an account? <a class="login-placeholder-link fw-semibold" href="#loginModal" data-modal-switch-target="#loginModal">Login</a></p>

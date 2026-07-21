@@ -1,20 +1,32 @@
+<?php
+
+require_once __DIR__ . '/../../helpers/auth.php';
+
+start_session();
+$authenticated = is_authenticated();
+$user = current_user();
+$pageTitle = $pageTitle ?? 'Exercise Tracker';
+$pageClass = $pageClass ?? '';
+$brandUrl = $authenticated ? 'dashboard.php' : 'index.php';
+
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="FitTrack helps you build a consistent exercise routine.">
-    <title>FitTrack | Exercise Tracker</title>
+    <title>FitTrack | <?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?></title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="public/css/style.css" rel="stylesheet">
 </head>
-<body>
+<body class="<?= htmlspecialchars($pageClass, ENT_QUOTES, 'UTF-8') ?>" data-open-modal="<?= htmlspecialchars($openModal ?? '', ENT_QUOTES, 'UTF-8') ?>">
     <header class="site-header" id="home">
         <nav class="navbar navbar-expand-lg navbar-light bg-white py-3 sticky-top" aria-label="Main navigation">
             <div class="container">
-                <a class="navbar-brand d-flex align-items-center gap-2" href="index.php">
+                <a class="navbar-brand d-flex align-items-center gap-2" href="<?= $brandUrl ?>">
                     <span class="brand-mark"><i class="bi bi-activity" aria-hidden="true"></i></span>
                     <span>FitTrack</span>
                 </a>
@@ -24,16 +36,29 @@
                 </button>
 
                 <div class="collapse navbar-collapse" id="mainNavigation">
-                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0" data-nav-links>
-                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="#home" data-section="home">Home</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#about" data-section="about">About</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#features" data-section="features">Features</a></li>
-                    </ul>
+                    <?php if ($authenticated): ?>
+                        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                            <li class="nav-item"><a class="nav-link <?= ($activePage ?? '') === 'dashboard' ? 'active' : '' ?>" <?= ($activePage ?? '') === 'dashboard' ? 'aria-current="page"' : '' ?> href="dashboard.php" data-dashboard-link>Dashboard</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#exercise" data-dashboard-link>Exercise</a></li>
+                            <li class="nav-item"><a class="nav-link <?= ($activePage ?? '') === 'profile' ? 'active' : '' ?>" <?= ($activePage ?? '') === 'profile' ? 'aria-current="page"' : '' ?> href="profile.php" data-dashboard-link>Profile</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#share" data-dashboard-link>Share</a></li>
+                        </ul>
+                        <div class="d-flex flex-column flex-lg-row gap-2 align-items-lg-center">
+                            <span class="small text-secondary">Hi, <?= htmlspecialchars($user['full_name'] ?? 'Member', ENT_QUOTES, 'UTF-8') ?></span>
+                            <a class="btn btn-link nav-action" href="logout.php">Logout</a>
+                        </div>
+                    <?php else: ?>
+                        <ul class="navbar-nav mx-auto mb-2 mb-lg-0" data-nav-links>
+                            <li class="nav-item"><a class="nav-link active" aria-current="page" href="#home" data-section="home">Home</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#about" data-section="about">About</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#features" data-section="features">Features</a></li>
+                        </ul>
 
-                    <div class="d-flex flex-column flex-lg-row gap-2">
-                        <button class="btn btn-link nav-action" type="button" data-bs-toggle="modal" data-bs-target="#loginModal">Login</button>
-                        <button class="btn btn-primary px-4" type="button" data-bs-toggle="modal" data-bs-target="#registerModal">Register</button>
-                    </div>
+                        <div class="d-flex flex-column flex-lg-row gap-2">
+                            <button class="btn btn-link nav-action" type="button" data-bs-toggle="modal" data-bs-target="#loginModal">Login</button>
+                            <button class="btn btn-primary px-4" type="button" data-bs-toggle="modal" data-bs-target="#registerModal">Register</button>
+                        </div>
+                    <?php endif; ?>
                 </div>
             </div>
         </nav>

@@ -4,7 +4,7 @@
             <div class="row align-items-end g-4">
                 <div class="col-lg-8">
                     <p class="section-kicker mb-2">Your fitness overview</p>
-                    <h1 class="display-5 fw-bold mb-3" id="dashboardWelcomeTitle">Welcome back, User</h1>
+                    <h1 class="display-5 fw-bold mb-3" id="dashboardWelcomeTitle">Welcome Back, <?= htmlspecialchars($currentUser['full_name'] ?? 'User', ENT_QUOTES, 'UTF-8') ?></h1>
                     <p class="dashboard-welcome-copy mb-0">Small, consistent actions add up. Keep showing up for the routine you are building.</p>
                 </div>
                 <div class="col-lg-4">
@@ -12,7 +12,7 @@
                         <span class="dashboard-date-icon"><i class="bi bi-calendar3" aria-hidden="true"></i></span>
                         <div>
                             <span class="dashboard-label d-block">Today</span>
-                            <strong>July 21, 2026</strong>
+                        <strong><?= date('F j, Y') ?></strong>
                         </div>
                     </div>
                 </div>
