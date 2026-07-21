@@ -41,7 +41,7 @@ $brandUrl = $authenticated ? 'dashboard.php' : 'index.php';
                             <li class="nav-item"><a class="nav-link <?= ($activePage ?? '') === 'dashboard' ? 'active' : '' ?>" <?= ($activePage ?? '') === 'dashboard' ? 'aria-current="page"' : '' ?> href="dashboard.php" data-dashboard-link>Dashboard</a></li>
                             <li class="nav-item"><a class="nav-link" href="dashboard.php#exercise" data-dashboard-link>Exercise</a></li>
                             <li class="nav-item"><a class="nav-link <?= ($activePage ?? '') === 'profile' ? 'active' : '' ?>" <?= ($activePage ?? '') === 'profile' ? 'aria-current="page"' : '' ?> href="profile.php" data-dashboard-link>Profile</a></li>
-                            <li class="nav-item"><a class="nav-link" href="#share" data-dashboard-link>Share</a></li>
+                            <li class="nav-item"><a class="nav-link <?= ($activePage ?? '') === 'share' ? 'active' : '' ?>" <?= ($activePage ?? '') === 'share' ? 'aria-current="page"' : '' ?> href="share" data-dashboard-link>Share</a></li>
                         </ul>
                         <div class="d-flex flex-column flex-lg-row gap-2 align-items-lg-center">
                             <span class="small text-secondary">Hi, <?= htmlspecialchars($user['full_name'] ?? 'Member', ENT_QUOTES, 'UTF-8') ?></span>

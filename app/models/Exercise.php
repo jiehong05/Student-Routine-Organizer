@@ -50,4 +50,49 @@ final class Exercise
 
         return (int) $this->database->lastInsertId();
     }
+
+    public function findShareableByUserId(int $userId): array
+    {
+        $statement = $this->database->prepare(
+            'SELECT id, exercise_type, exercise_date, duration, distance,
+                    calories, is_shared
+             FROM exercises
+             WHERE user_id = :user_id
+             ORDER BY exercise_date DESC, id DESC'
+        );
+        $statement->execute(['user_id' => $userId]);
+
+        return $statement->fetchAll();
+    }
+
+    public function findShared(): array
+    {
+        $statement = $this->database->prepare(
+            'SELECT e.id, CONCAT(u.first_name, \' \', u.last_name) AS full_name,
+                    e.exercise_type, e.exercise_date, e.duration,
+                    e.distance, e.calories
+             FROM exercises e
+             INNER JOIN users u ON u.id = e.user_id
+             WHERE e.is_shared = 1
+             ORDER BY e.exercise_date DESC, e.id DESC'
+        );
+        $statement->execute();
+
+        return $statement->fetchAll();
+    }
+
+    public function updateSharingStatus(int $exerciseId, int $userId, bool $isShared): void
+    {
+        $statement = $this->database->prepare(
+            'UPDATE exercises
+             SET is_shared = :is_shared
+             WHERE id = :exercise_id
+               AND user_id = :user_id'
+        );
+        $statement->execute([
+            'is_shared' => $isShared ? 1 : 0,
+            'exercise_id' => $exerciseId,
+            'user_id' => $userId,
+        ]);
+    }
 }

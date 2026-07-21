@@ -729,6 +729,117 @@ button:focus-visible {
 }
 
 /* ========================================
+   Share
+   ======================================== */
+.share-page {
+    background: var(--fittrack-light);
+}
+
+.share-hero-section {
+    background: #ffffff;
+    border-bottom: 1px solid var(--fittrack-border);
+}
+
+.share-intro {
+    color: var(--fittrack-muted);
+    font-size: 1.05rem;
+    line-height: 1.75;
+    max-width: 640px;
+}
+
+.share-tabs {
+    border-bottom-color: var(--fittrack-border);
+}
+
+.share-tabs .nav-link {
+    border: 0;
+    border-bottom: 2px solid transparent;
+    color: var(--fittrack-muted);
+    font-weight: 700;
+    padding: 0.8rem 1rem;
+}
+
+.share-tabs .nav-link:hover,
+.share-tabs .nav-link:focus,
+.share-tabs .nav-link.active {
+    background: transparent;
+    border-bottom-color: var(--fittrack-blue);
+    color: var(--fittrack-blue);
+}
+
+.share-activity-card,
+.share-empty-state {
+    background: #ffffff;
+    border: 1px solid var(--fittrack-border);
+    border-radius: 1.1rem;
+    box-shadow: 0 0.5rem 1.5rem rgba(20, 33, 61, 0.04);
+}
+
+.share-activity-card {
+    padding: 1.5rem;
+}
+
+.share-card-label {
+    color: var(--fittrack-muted);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.share-card-icon {
+    align-items: center;
+    background: var(--fittrack-green-soft);
+    border-radius: 0.8rem;
+    color: var(--fittrack-green);
+    display: inline-flex;
+    flex: 0 0 auto;
+    height: 2.8rem;
+    justify-content: center;
+    width: 2.8rem;
+}
+
+.share-card-date,
+.share-card-type {
+    color: var(--fittrack-muted);
+}
+
+.share-card-type {
+    font-weight: 700;
+}
+
+.share-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 1rem;
+}
+
+.share-metrics span {
+    color: var(--fittrack-muted);
+    font-size: 0.88rem;
+}
+
+.share-metrics i {
+    color: var(--fittrack-blue);
+}
+
+.share-status {
+    color: var(--fittrack-green);
+    font-size: 0.9rem;
+    font-weight: 800;
+}
+
+.share-empty-state {
+    padding: 4rem 1.5rem;
+}
+
+.share-empty-state > i {
+    color: var(--fittrack-blue);
+    display: block;
+    font-size: 2.5rem;
+}
+
+/* ========================================
    Responsive
    ======================================== */
 @media (max-width: 991.98px) {
