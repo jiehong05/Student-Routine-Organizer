@@ -44,19 +44,34 @@ final class AdminController
         $user = $this->sanitize($input);
         $errors = $this->validate($user);
 
+        if (!isset($errors['email'])
+            && $this->userModel->emailExistsForAnotherUser($user['email'], $userId)
+        ) {
+            $errors['email'] = 'Email already exists.';
+        }
+
         if ($errors !== []) {
             return $errors;
         }
 
-        $this->userModel->updateAdminFields($userId, [
-            'first_name' => $user['first_name'],
-            'last_name' => $user['last_name'],
-            'gender' => $user['gender'],
-            'date_of_birth' => $user['date_of_birth'],
-            'height' => (float) $user['height'],
-            'weight' => (float) $user['weight'],
-            'target_weight' => $user['target_weight'] === '' ? null : (float) $user['target_weight'],
-        ]);
+        try {
+            $this->userModel->updateAdminFields($userId, [
+                'first_name' => $user['first_name'],
+                'last_name' => $user['last_name'],
+                'email' => $user['email'],
+                'gender' => $user['gender'],
+                'date_of_birth' => $user['date_of_birth'],
+                'height' => (float) $user['height'],
+                'weight' => (float) $user['weight'],
+                'target_weight' => $user['target_weight'] === '' ? null : (float) $user['target_weight'],
+            ]);
+        } catch (PDOException $exception) {
+            if ($exception->getCode() === '23000') {
+                return ['email' => 'Email already exists.'];
+            }
+
+            throw $exception;
+        }
 
         return [];
     }
@@ -85,6 +100,7 @@ final class AdminController
         return [
             'first_name' => (string) ($user['first_name'] ?? ''),
             'last_name' => (string) ($user['last_name'] ?? ''),
+            'email' => (string) ($user['email'] ?? ''),
             'gender' => (string) ($user['gender'] ?? ''),
             'date_of_birth' => (string) ($user['date_of_birth'] ?? ''),
             'height' => (string) ($user['height'] ?? ''),
@@ -98,6 +114,7 @@ final class AdminController
         return [
             'first_name' => trim((string) ($input['first_name'] ?? '')),
             'last_name' => trim((string) ($input['last_name'] ?? '')),
+            'email' => trim((string) ($input['email'] ?? '')),
             'gender' => trim((string) ($input['gender'] ?? '')),
             'date_of_birth' => trim((string) ($input['date_of_birth'] ?? '')),
             'height' => trim((string) ($input['height'] ?? '')),
@@ -116,6 +133,12 @@ final class AdminController
 
         if ($user['last_name'] === '') {
             $errors['last_name'] = 'Please enter the last name.';
+        }
+
+        if ($user['email'] === '') {
+            $errors['email'] = 'Please enter the email address.';
+        } elseif (filter_var($user['email'], FILTER_VALIDATE_EMAIL) === false) {
+            $errors['email'] = 'Please enter a valid email address.';
         }
 
         if (!in_array($user['gender'], self::GENDERS, true)) {

@@ -82,6 +82,7 @@ final class User
             'UPDATE users
              SET first_name = :first_name,
                  last_name = :last_name,
+                 email = :email,
                  gender = :gender,
                  date_of_birth = :date_of_birth,
                  height = :height,
@@ -92,6 +93,7 @@ final class User
         $statement->execute([
             'first_name' => $user['first_name'],
             'last_name' => $user['last_name'],
+            'email' => $user['email'],
             'gender' => $user['gender'],
             'date_of_birth' => $user['date_of_birth'],
             'height' => $user['height'],
@@ -99,6 +101,23 @@ final class User
             'target_weight' => $user['target_weight'],
             'user_id' => $userId,
         ]);
+    }
+
+    public function emailExistsForAnotherUser(string $email, int $userId): bool
+    {
+        $statement = $this->database->prepare(
+            'SELECT id
+             FROM users
+             WHERE email = :email
+               AND id <> :user_id
+             LIMIT 1'
+        );
+        $statement->execute([
+            'email' => $email,
+            'user_id' => $userId,
+        ]);
+
+        return $statement->fetchColumn() !== false;
     }
 
     public function deleteById(int $userId): void
