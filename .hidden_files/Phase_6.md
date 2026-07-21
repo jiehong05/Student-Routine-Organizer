@@ -45,23 +45,23 @@ Do NOT implement:
 
 # 6.1 Database
 
-Modify the existing users table.
+Reuse the existing database structure.
 
-Add ONE new column:
+Use the existing:
 
-```sql
-role VARCHAR(20) NOT NULL DEFAULT 'user'
-```
+- role ENUM('user','admin')
+- date_of_birth
 
-Available values:
+Do NOT add:
 
-- user
-- admin
+- role VARCHAR
+- age column
+- fitness_goal column
 
 Requirements:
 
-- Existing users should automatically become `user`.
-- The administrator account will be assigned manually in the database.
+- Existing users remain unchanged.
+- Administrator accounts are assigned manually in the database.
 - Do NOT create an Admin Registration page.
 
 ---
@@ -70,55 +70,51 @@ Requirements:
 
 Display the Admin menu ONLY when:
 
-```text
 role = admin
-```
 
-Normal User Navigation:
+Maintain the existing navigation layout.
 
-- Home
-- Dashboard
-- Share
-- Profile
-- Logout
-
-Administrator Navigation:
-
-- Home
-- Dashboard
-- Share
-- Profile
-- Admin
-- Logout
+Only administrators should see the Admin menu.
 
 ---
 
-# 6.3 Admin Route
+# 6.3 Admin Routes
 
 Create:
 
-```
 /admin
-```
 
-Create:
+Additional routes:
 
-- AdminController.php
-- admin.php
+/admin/view?id={id}
+
+/admin/edit?id={id}
+
+/admin/delete
 
 Requirements:
 
-- Only administrators may access this route.
-- If a normal user accesses `/admin`, redirect them to Dashboard.
-- Do NOT create a 403 page.
+- View → GET
+- Edit → GET + POST
+- Delete → POST
+
+Guest users:
+
+Redirect to Login.
+
+Normal users:
+
+Redirect to Dashboard.
+
+Do NOT create a 403 page.
 
 ---
 
 # 6.4 Admin Dashboard
 
-Create a simple Bootstrap Dashboard.
+Create a Bootstrap Dashboard.
 
-Display three statistics:
+Display:
 
 - Total Users
 - Total Exercises
@@ -135,6 +131,7 @@ Do NOT include:
 - Charts
 - Graphs
 - Analytics
+- Reports
 
 ---
 
@@ -146,9 +143,7 @@ Use a Bootstrap Table.
 
 Sort:
 
-```sql
 ORDER BY id DESC
-```
 
 Columns:
 
@@ -165,9 +160,9 @@ Action buttons:
 
 Requirements:
 
-- No Pagination
 - No Search
 - No Filter
+- No Pagination
 
 ---
 
@@ -177,14 +172,18 @@ Display user information in read-only mode.
 
 Display:
 
+- First Name
+- Last Name
 - Full Name
 - Email
 - Gender
-- Age
+- Date of Birth
+- Calculated Age
 - Height
 - Weight
-- Fitness Goal
 - Total Exercise Records
+
+Age must be calculated dynamically using Date of Birth.
 
 No editing is allowed.
 
@@ -194,22 +193,59 @@ No editing is allowed.
 
 Allow administrators to edit ONLY:
 
-- Full Name
+- First Name
+- Last Name
+- Email
 - Gender
-- Age
+- Date of Birth
 - Height
 - Weight
-- Fitness Goal
 
 Administrators must NOT edit:
 
-- Email
 - Password
 - Role
 
 Use Bootstrap Forms.
 
-Validate all input.
+Validation:
+
+First Name
+
+- Required
+- Maximum 100 characters
+
+Last Name
+
+- Required
+- Maximum 100 characters
+
+Email
+
+- Required
+- Valid email format
+- Must remain unique
+
+Date of Birth
+
+- Required
+- Valid date
+
+Height
+
+- Required
+- Numeric
+- Greater than 0
+
+Weight
+
+- Required
+- Numeric
+- Greater than 0
+
+Gender
+
+- Existing validation
 
 ---
 
@@ -223,24 +259,27 @@ Delete this user?
 
 This action cannot be undone.
 
-[Cancel]   [Delete]
+[Cancel]    [Delete]
 
 When confirmed:
 
 Delete:
 
 - User
-- All exercise records belonging to the user
+- All related exercise records
 
-Do NOT leave orphan exercise records.
+Use existing database cascade relationships.
 
-Administrators must NOT delete themselves.
+Administrators:
 
-If an administrator attempts to delete their own account:
+- Cannot delete themselves.
+- Cannot delete another administrator.
 
 Display:
 
 "You cannot delete your own administrator account."
+
+when self-delete is attempted.
 
 ---
 
@@ -254,11 +293,20 @@ Only administrators may access:
 - Edit User
 - Delete User
 
-Always verify the logged-in user's role before executing any admin action.
+Always verify:
+
+- Authentication
+- Administrator role
 
 Never trust URL parameters.
 
-Always verify ownership and permissions on the server side.
+Always validate permissions on the server side.
+
+Use Prepared Statements.
+
+Escape all output.
+
+CSRF protection is NOT required in this phase.
 
 ---
 
@@ -270,11 +318,29 @@ Display:
 - Total Exercises
 - Shared Exercises
 
+Total Users includes administrators.
+
 Statistics are read-only.
 
-No charts.
+---
 
-No historical reports.
+# Success Messages
+
+Edit
+
+User updated successfully.
+
+Delete
+
+User deleted successfully.
+
+Validation
+
+Email already exists.
+
+Error
+
+Unable to update user.
 
 ---
 
@@ -291,11 +357,19 @@ Use:
 - Existing Typography
 - Existing Responsive Layout
 
-Recommended Bootstrap button colours:
+Recommended button colours:
 
-- View → btn-primary
-- Edit → btn-warning
-- Delete → btn-danger
+View
+
+btn-primary
+
+Edit
+
+btn-warning
+
+Delete
+
+btn-danger
 
 The Admin Panel should visually match the rest of the application.
 
@@ -312,17 +386,16 @@ The Admin Panel should visually match the rest of the application.
 ## Modify
 
 - User Model
-- Database Schema
 - Navigation
 - Routes
 
-Modify only files that are necessary.
+Modify only the files necessary for this phase.
 
 ---
 
 # Out of Scope
 
-The following features are NOT included in this phase:
+Do NOT implement:
 
 - Exercise Management
 - Exercise Editing by Admin
@@ -340,4 +413,4 @@ The following features are NOT included in this phase:
 - System Settings
 - Multiple Administrator Levels
 
-These features may be implemented in future phases if required.
+These features may be implemented in future phases.
