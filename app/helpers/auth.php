@@ -30,7 +30,8 @@ function current_user(): array
 function require_authentication(): void
 {
     if (!is_authenticated()) {
-        set_flash('danger', 'Please login to continue.');
+        set_intended_url_from_request();
+        set_flash('danger', 'Please log in to continue.');
         set_open_modal('loginModal');
         redirect('index.php');
     }
@@ -39,20 +40,28 @@ function require_authentication(): void
 function require_admin(): void
 {
     if (!is_authenticated()) {
-        set_flash('danger', 'Please login to continue.');
+        set_intended_url_from_request();
+        set_flash('danger', 'Please log in to continue.');
         set_open_modal('loginModal');
         redirect('index.php');
     }
 
     if (current_user()['role'] !== 'admin') {
-        set_flash('danger', 'You do not have permission to access the Admin Panel.');
-        redirect('dashboard.php');
+        clear_intended_url();
+        clear_open_modal();
+        allow_authenticated_home_once();
+        set_flash('danger', 'Administrator access is required.');
+        redirect('index.php');
     }
 }
 
 function require_guest(): void
 {
     if (is_authenticated()) {
+        if (consume_authenticated_home_access()) {
+            return;
+        }
+
         redirect('dashboard.php');
     }
 }
@@ -85,6 +94,58 @@ function set_open_modal(string $modalId): void
 {
     start_session();
     $_SESSION['open_modal'] = $modalId;
+}
+
+function clear_open_modal(): void
+{
+    start_session();
+    unset($_SESSION['open_modal']);
+}
+
+function allow_authenticated_home_once(): void
+{
+    start_session();
+    $_SESSION['allow_authenticated_home'] = true;
+}
+
+function consume_authenticated_home_access(): bool
+{
+    start_session();
+    $allowed = $_SESSION['allow_authenticated_home'] ?? false;
+    unset($_SESSION['allow_authenticated_home']);
+
+    return $allowed === true;
+}
+
+function set_intended_url_from_request(): void
+{
+    start_session();
+
+    $requestUri = (string) ($_SERVER['REQUEST_URI'] ?? '');
+    $parsedUri = parse_url($requestUri);
+    $path = $parsedUri['path'] ?? null;
+
+    if (!is_string($path) || $path === '' || str_starts_with($path, '//')) {
+        return;
+    }
+
+    $query = isset($parsedUri['query']) ? '?' . $parsedUri['query'] : '';
+    $_SESSION['intended_url'] = $path . $query;
+}
+
+function pull_intended_url(): ?string
+{
+    start_session();
+    $intendedUrl = $_SESSION['intended_url'] ?? null;
+    unset($_SESSION['intended_url']);
+
+    return is_string($intendedUrl) && $intendedUrl !== '' ? $intendedUrl : null;
+}
+
+function clear_intended_url(): void
+{
+    start_session();
+    unset($_SESSION['intended_url']);
 }
 
 function pull_open_modal(): ?string

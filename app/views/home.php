@@ -15,6 +15,14 @@ $registerTargetWeight = $oldInput['target_weight'] ?? '';
 
 ?>
 <main>
+    <?php if ($flashMessage !== '' && !in_array($openModal, ['loginModal', 'registerModal'], true)): ?>
+        <div class="container pt-4">
+            <div class="alert alert-<?= htmlspecialchars($flashType, ENT_QUOTES, 'UTF-8') ?> mb-0" role="alert">
+                <?= nl2br(htmlspecialchars($flashMessage, ENT_QUOTES, 'UTF-8')) ?>
+            </div>
+        </div>
+    <?php endif; ?>
+
     <section class="hero-section" id="about">
         <div class="container">
             <div class="row align-items-center g-5">

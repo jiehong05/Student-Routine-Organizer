@@ -71,13 +71,15 @@ final class AuthController
             return ['general' => 'Invalid email or password.'];
         }
 
+        $intendedUrl = pull_intended_url();
         start_session();
         session_regenerate_id(true);
         $_SESSION['user_id'] = (int) $user['id'];
         $_SESSION['role'] = $user['role'];
         $_SESSION['full_name'] = trim($user['first_name'] . ' ' . $user['last_name']);
 
-        redirect('dashboard.php');
+        clear_open_modal();
+        redirect($intendedUrl ?? 'dashboard.php');
     }
 
     private function sanitizeRegistrationInput(array $input): array
