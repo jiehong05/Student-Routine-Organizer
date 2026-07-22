@@ -15,6 +15,8 @@ if ($profileUser === null) {
 
 $errors = [];
 $editModalOpen = false;
+$changePasswordErrors = [];
+$changePasswordModalOpen = false;
 $formData = $profileController->formData($profileUser);
 $flash = pull_flash();
 
@@ -40,6 +42,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'updat
         'target_weight' => trim((string) ($_POST['target_weight'] ?? '')),
     ]);
     $editModalOpen = true;
+} elseif ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'change_password') {
+    $changePasswordErrors = $profileController->changePassword($userId, $_POST);
+
+    if ($changePasswordErrors === []) {
+        set_flash('success', 'Password updated successfully.');
+        redirect('profile.php');
+    }
+
+    $changePasswordModalOpen = true;
 }
 
 $pageTitle = 'My Profile';

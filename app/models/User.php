@@ -42,6 +42,33 @@ final class User
         return $user ?: null;
     }
 
+    public function findPasswordHashById(int $userId): ?string
+    {
+        $statement = $this->database->prepare(
+            'SELECT password
+             FROM users
+             WHERE id = :user_id
+             LIMIT 1'
+        );
+        $statement->execute(['user_id' => $userId]);
+        $passwordHash = $statement->fetchColumn();
+
+        return is_string($passwordHash) ? $passwordHash : null;
+    }
+
+    public function updatePassword(int $userId, string $passwordHash): void
+    {
+        $statement = $this->database->prepare(
+            'UPDATE users
+             SET password = :password
+             WHERE id = :user_id'
+        );
+        $statement->execute([
+            'password' => $passwordHash,
+            'user_id' => $userId,
+        ]);
+    }
+
     public function create(array $user): int
     {
         $statement = $this->database->prepare(

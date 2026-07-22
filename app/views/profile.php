@@ -141,7 +141,7 @@ $selectClass = static fn (string $field): string => isset($errors[$field])
                         <h2 class="h3 fw-bold mb-4" id="accountInformationTitle">Account information</h2>
                         <div class="profile-account-list">
                             <div class="profile-account-item"><i class="bi bi-envelope" aria-hidden="true"></i><div><span class="profile-detail-label">Email</span><strong><?= $escape($profileUser['email']) ?></strong></div></div>
-                            <div class="profile-account-item"><i class="bi bi-lock" aria-hidden="true"></i><div><span class="profile-detail-label">Password</span><strong>••••••••••</strong></div><button class="btn btn-link profile-inline-button" type="button">Change password</button></div>
+                            <div class="profile-account-item"><i class="bi bi-lock" aria-hidden="true"></i><div><span class="profile-detail-label">Password</span><strong>••••••••••</strong></div><button class="btn btn-link profile-inline-button" type="button" data-bs-toggle="modal" data-bs-target="#changePasswordModal">Change password</button></div>
                             <div class="profile-account-item"><i class="bi bi-shield-check" aria-hidden="true"></i><div><span class="profile-detail-label">Role</span><strong><?= $escape($roleLabel) ?></strong></div></div>
                         </div>
                     </section>
@@ -149,7 +149,7 @@ $selectClass = static fn (string $field): string => isset($errors[$field])
             </div>
 
             <div class="d-flex flex-wrap justify-content-end gap-2 mt-4">
-                <button class="btn btn-outline-primary" type="button"><i class="bi bi-key me-2" aria-hidden="true"></i>Change password</button>
+                <button class="btn btn-outline-primary" type="button" data-bs-toggle="modal" data-bs-target="#changePasswordModal"><i class="bi bi-key me-2" aria-hidden="true"></i>Change password</button>
             </div>
         </div>
     </section>
@@ -234,6 +234,56 @@ $selectClass = static fn (string $field): string => isset($errors[$field])
     </div>
 </div>
 
+<div class="modal fade" id="changePasswordModal" tabindex="-1" aria-labelledby="changePasswordModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content login-modal-content">
+            <div class="modal-header border-0 px-4 px-sm-5 pt-4 pt-sm-5">
+                <div>
+                    <span class="login-modal-icon"><i class="bi bi-key" aria-hidden="true"></i></span>
+                    <h2 class="modal-title h3 fw-bold mt-3 mb-1" id="changePasswordModalLabel">Change Password</h2>
+                    <p class="text-secondary mb-0">Update your password securely.</p>
+                </div>
+                <button type="button" class="btn-close align-self-start" data-bs-dismiss="modal" aria-label="Close change password modal"></button>
+            </div>
+            <div class="modal-body px-4 px-sm-5 pb-4 pb-sm-5">
+                <?php if ($changePasswordErrors !== []): ?>
+                    <div class="alert alert-danger" role="alert">Please correct the highlighted fields.</div>
+                <?php endif; ?>
+
+                <form action="profile.php" method="post" novalidate>
+                    <input type="hidden" name="action" value="change_password">
+                    <?php
+                    $passwordFields = [
+                        'current_password' => ['Current password', 'changePasswordCurrent', 'Current password is required.'],
+                        'new_password' => ['New password', 'changePasswordNew', 'New password is required.'],
+                        'password_confirmation' => ['Confirm password', 'changePasswordConfirmation', 'Confirm password is required.'],
+                    ];
+                    foreach ($passwordFields as $field => [$label, $id, $defaultError]):
+                        $hasError = isset($changePasswordErrors[$field]);
+                    ?>
+                        <div class="mb-3">
+                            <label class="form-label" for="<?= $id ?>"><?= $label ?></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-lock" aria-hidden="true"></i></span>
+                                <input class="form-control<?= $hasError ? ' is-invalid' : '' ?>" id="<?= $id ?>" name="<?= $field ?>" type="password" autocomplete="new-password" required>
+                                <button class="btn btn-outline-secondary" type="button" data-password-toggle="<?= $id ?>" aria-label="Show password">
+                                    <i class="bi bi-eye" aria-hidden="true"></i>
+                                </button>
+                                <div class="invalid-feedback"><?= $escape($changePasswordErrors[$field] ?? $defaultError) ?></div>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+                        <button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Cancel</button>
+                        <button class="btn btn-primary" type="submit">Update Password</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
 <?php if ($editModalOpen): ?>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
@@ -241,6 +291,18 @@ $selectClass = static fn (string $field): string => isset($errors[$field])
 
             if (editProfileModal) {
                 bootstrap.Modal.getOrCreateInstance(editProfileModal).show();
+            }
+        });
+    </script>
+<?php endif; ?>
+
+<?php if ($changePasswordModalOpen): ?>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const changePasswordModal = document.getElementById('changePasswordModal');
+
+            if (changePasswordModal) {
+                bootstrap.Modal.getOrCreateInstance(changePasswordModal).show();
             }
         });
     </script>

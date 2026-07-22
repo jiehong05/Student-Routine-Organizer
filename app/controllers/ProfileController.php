@@ -45,6 +45,51 @@ final class ProfileController
         return [];
     }
 
+    public function changePassword(int $userId, array $input): array
+    {
+        $currentPassword = (string) ($input['current_password'] ?? '');
+        $newPassword = (string) ($input['new_password'] ?? '');
+        $passwordConfirmation = (string) ($input['password_confirmation'] ?? '');
+        $errors = [];
+
+        if ($currentPassword === '') {
+            $errors['current_password'] = 'Current password is required.';
+        }
+
+        if ($newPassword === '') {
+            $errors['new_password'] = 'New password is required.';
+        } elseif (strlen($newPassword) < 8) {
+            $errors['new_password'] = 'Password must be at least 8 characters.';
+        }
+
+        if ($passwordConfirmation === '') {
+            $errors['password_confirmation'] = 'Confirm password is required.';
+        } elseif ($passwordConfirmation !== $newPassword) {
+            $errors['password_confirmation'] = 'Passwords do not match.';
+        }
+
+        $passwordHash = $this->userModel->findPasswordHashById($userId);
+
+        if ($errors === [] && ($passwordHash === null || !password_verify($currentPassword, $passwordHash))) {
+            $errors['current_password'] = 'Current password is incorrect.';
+        }
+
+        if ($errors === [] && password_verify($newPassword, $passwordHash)) {
+            $errors['new_password'] = 'New password must be different from the current password.';
+        }
+
+        if ($errors !== []) {
+            return $errors;
+        }
+
+        $this->userModel->updatePassword(
+            $userId,
+            password_hash($newPassword, PASSWORD_DEFAULT)
+        );
+
+        return [];
+    }
+
     public function formData(array $user): array
     {
         return [
