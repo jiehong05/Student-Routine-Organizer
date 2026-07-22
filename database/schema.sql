@@ -12,6 +12,7 @@ CREATE TABLE IF NOT EXISTS users (
     last_name VARCHAR(100) NOT NULL,
     email VARCHAR(255) NOT NULL,
     password VARCHAR(255) NOT NULL,
+    phone_number VARCHAR(15) NULL,
     gender ENUM('Male', 'Female') NOT NULL,
     date_of_birth DATE NOT NULL,
     height DECIMAL(5, 2) NOT NULL,

@@ -27,24 +27,44 @@ final class User
         return $user ?: null;
     }
 
+    public function findProfileById(int $userId): ?array
+    {
+        $statement = $this->database->prepare(
+            'SELECT id, first_name, last_name, email, phone_number, gender,
+                    date_of_birth, height, weight, target_weight, role
+             FROM users
+             WHERE id = :user_id
+             LIMIT 1'
+        );
+        $statement->execute(['user_id' => $userId]);
+        $user = $statement->fetch();
+
+        return $user ?: null;
+    }
+
     public function create(array $user): int
     {
         $statement = $this->database->prepare(
             'INSERT INTO users
-                (first_name, last_name, email, password, gender, date_of_birth, height, weight, target_weight)
+                (first_name, last_name, email, password, phone_number, gender,
+                 date_of_birth, height, weight, target_weight)
              VALUES
-                (:first_name, :last_name, :email, :password, :gender, :date_of_birth, :height, :weight, :target_weight)'
+                (:first_name, :last_name, :email, :password, :phone_number, :gender,
+                 :date_of_birth, :height, :weight, :target_weight)'
         );
         $statement->execute([
             'first_name' => $user['first_name'],
             'last_name' => $user['last_name'],
             'email' => $user['email'],
             'password' => $user['password'],
+            'phone_number' => $user['phone_number'] ?? null,
             'gender' => $user['gender'],
             'date_of_birth' => $user['date_of_birth'],
             'height' => $user['height'],
             'weight' => $user['weight'],
-            'target_weight' => $user['target_weight'],
+            'target_weight' => ($user['target_weight'] ?? '') === ''
+                ? null
+                : $user['target_weight'],
         ]);
 
         return (int) $this->database->lastInsertId();
@@ -64,8 +84,8 @@ final class User
     public function findForAdmin(int $userId): ?array
     {
         $statement = $this->database->prepare(
-            'SELECT id, first_name, last_name, email, gender, date_of_birth,
-                    height, weight, target_weight, role
+            'SELECT id, first_name, last_name, email, phone_number, gender,
+                    date_of_birth, height, weight, target_weight, role
              FROM users
              WHERE id = :user_id
              LIMIT 1'
@@ -83,6 +103,7 @@ final class User
              SET first_name = :first_name,
                  last_name = :last_name,
                  email = :email,
+                 phone_number = :phone_number,
                  gender = :gender,
                  date_of_birth = :date_of_birth,
                  height = :height,
@@ -94,6 +115,34 @@ final class User
             'first_name' => $user['first_name'],
             'last_name' => $user['last_name'],
             'email' => $user['email'],
+            'phone_number' => $user['phone_number'],
+            'gender' => $user['gender'],
+            'date_of_birth' => $user['date_of_birth'],
+            'height' => $user['height'],
+            'weight' => $user['weight'],
+            'target_weight' => $user['target_weight'],
+            'user_id' => $userId,
+        ]);
+    }
+
+    public function updateProfile(int $userId, array $user): void
+    {
+        $statement = $this->database->prepare(
+            'UPDATE users
+             SET first_name = :first_name,
+                 last_name = :last_name,
+                 phone_number = :phone_number,
+                 gender = :gender,
+                 date_of_birth = :date_of_birth,
+                 height = :height,
+                 weight = :weight,
+                 target_weight = :target_weight
+             WHERE id = :user_id'
+        );
+        $statement->execute([
+            'first_name' => $user['first_name'],
+            'last_name' => $user['last_name'],
+            'phone_number' => $user['phone_number'],
             'gender' => $user['gender'],
             'date_of_birth' => $user['date_of_birth'],
             'height' => $user['height'],

@@ -33,6 +33,7 @@ $fullName = static fn (array $user): string => trim($user['first_name'] . ' ' . 
                     <div class="row g-4">
                         <div class="col-md-6"><span class="admin-field-label">Full Name</span><strong><?= $escape($fullName($selectedUser)) ?></strong></div>
                         <div class="col-md-6"><span class="admin-field-label">Email</span><strong><?= $escape($selectedUser['email']) ?></strong></div>
+                        <div class="col-md-6"><span class="admin-field-label">Phone Number</span><strong><?= $selectedUser['phone_number'] === null || $selectedUser['phone_number'] === '' ? 'Not provided' : $escape($selectedUser['phone_number']) ?></strong></div>
                         <div class="col-md-6"><span class="admin-field-label">Gender</span><strong><?= $escape($selectedUser['gender']) ?></strong></div>
                         <div class="col-md-6"><span class="admin-field-label">Age</span><strong><?= $adminController->age($selectedUser['date_of_birth']) ?> years</strong></div>
                         <div class="col-md-6"><span class="admin-field-label">Height</span><strong><?= $escape($selectedUser['height']) ?> cm</strong></div>
@@ -62,6 +63,7 @@ $fullName = static fn (array $user): string => trim($user['first_name'] . ' ' . 
                         </div>
                         <div class="row g-3 mt-0">
                             <div class="col-md-6"><label class="form-label" for="adminEmail">Email</label><input class="form-control <?= isset($errors['email']) ? 'is-invalid' : '' ?>" id="adminEmail" name="email" type="email" value="<?= $escape($formData['email']) ?>" required><div class="invalid-feedback"><?= $escape($errors['email'] ?? 'Please enter a valid email address.') ?></div></div>
+                            <div class="col-md-6"><label class="form-label" for="adminPhoneNumber">Phone Number</label><input class="form-control <?= isset($errors['phone_number']) ? 'is-invalid' : '' ?>" id="adminPhoneNumber" name="phone_number" type="tel" value="<?= $escape($formData['phone_number']) ?>" inputmode="numeric" required><div class="invalid-feedback"><?= $escape($errors['phone_number'] ?? 'Phone number must contain 8 to 15 digits.') ?></div></div>
                             <div class="col-md-6"><label class="form-label" for="adminGender">Gender</label><select class="form-select <?= isset($errors['gender']) ? 'is-invalid' : '' ?>" id="adminGender" name="gender" required><option value="">Select gender</option><option value="Male" <?= $formData['gender'] === 'Male' ? 'selected' : '' ?>>Male</option><option value="Female" <?= $formData['gender'] === 'Female' ? 'selected' : '' ?>>Female</option></select><div class="invalid-feedback"><?= $escape($errors['gender'] ?? 'Please select a valid gender.') ?></div></div>
                         </div>
                         <div class="row g-3 mt-0">

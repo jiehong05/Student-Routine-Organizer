@@ -86,6 +86,7 @@ final class AuthController
             'first_name' => trim((string) ($input['first_name'] ?? '')),
             'last_name' => trim((string) ($input['last_name'] ?? '')),
             'email' => strtolower(trim((string) ($input['email'] ?? ''))),
+            'phone_number' => trim((string) ($input['phone_number'] ?? '')),
             'password' => (string) ($input['password'] ?? ''),
             'password_confirmation' => (string) ($input['password_confirmation'] ?? ''),
             'gender' => (string) ($input['gender'] ?? ''),
@@ -106,6 +107,12 @@ final class AuthController
 
         if ($data['last_name'] === '') {
             $errors['last_name'] = 'Please enter your last name.';
+        }
+
+        if ($data['phone_number'] === '') {
+            $errors['phone_number'] = 'Please enter your phone number.';
+        } elseif (!preg_match('/^\d{8,15}$/', $data['phone_number'])) {
+            $errors['phone_number'] = 'Phone number must contain 8 to 15 digits.';
         }
 
         if ($data['email'] === '') {
