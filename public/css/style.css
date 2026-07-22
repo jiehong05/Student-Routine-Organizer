@@ -381,6 +381,85 @@ button:focus-visible {
     font-size: 1.6rem;
 }
 
+.dashboard-records-scroll {
+    max-height: 22rem;
+    overflow-y: auto;
+}
+
+.dashboard-chart {
+    height: 18.75rem;
+    position: relative;
+}
+
+.dashboard-chart canvas {
+    height: 100% !important;
+    width: 100% !important;
+}
+
+.dashboard-empty-state {
+    align-items: center;
+    background: var(--fittrack-light);
+    border: 1px dashed var(--fittrack-border);
+    border-radius: 0.9rem;
+    color: var(--fittrack-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    justify-content: center;
+    min-height: 18rem;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.dashboard-empty-state strong {
+    color: var(--fittrack-ink);
+}
+
+.dashboard-empty-state-compact {
+    min-height: 12rem;
+}
+
+.dashboard-recent-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.dashboard-recent-item {
+    align-items: center;
+    border-bottom: 1px solid var(--fittrack-border);
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    padding-bottom: 0.75rem;
+}
+
+.dashboard-recent-item:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.dashboard-recent-item div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.dashboard-recent-item strong {
+    color: var(--fittrack-ink);
+}
+
+.dashboard-recent-item span {
+    color: var(--fittrack-muted);
+    font-size: 0.85rem;
+}
+
+.dashboard-recent-distance {
+    color: var(--fittrack-blue) !important;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
 .quick-actions-panel {
     margin-bottom: 1rem;
 }

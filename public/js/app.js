@@ -191,6 +191,67 @@ document.addEventListener('DOMContentLoaded', () => {
     addExerciseModal?.addEventListener('shown.bs.modal', updateExerciseDurationPreview);
     updateExerciseDurationPreview();
 
+    const initializeWeeklyProgressChart = () => {
+        const weeklyProgressChart = document.querySelector('#weeklyProgressChart');
+
+        if (!weeklyProgressChart || !window.Chart
+            || weeklyProgressChart.dataset.chartInitialized === 'true'
+        ) {
+            return;
+        }
+
+        const chartLabels = JSON.parse(weeklyProgressChart.dataset.chartLabels || '[]');
+        const chartValues = JSON.parse(weeklyProgressChart.dataset.chartValues || '[]');
+
+        new window.Chart(weeklyProgressChart, {
+            type: 'line',
+            data: {
+                labels: chartLabels,
+                datasets: [{
+                    label: 'Distance (km)',
+                    data: chartValues,
+                    borderColor: '#2563eb',
+                    backgroundColor: 'rgba(37, 99, 235, 0.12)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.35,
+                    pointBackgroundColor: '#2563eb',
+                    pointBorderColor: '#ffffff',
+                    pointBorderWidth: 2,
+                    pointRadius: 5,
+                }],
+            },
+            options: {
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Distance (km)',
+                        },
+                    },
+                },
+                plugins: {
+                    legend: {
+                        display: false,
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: (items) => items[0]?.label || '',
+                            label: (context) => 'Distance: ' + context.parsed.y + ' km',
+                        },
+                    },
+                },
+            },
+        });
+
+        weeklyProgressChart.dataset.chartInitialized = 'true';
+    };
+
+    initializeWeeklyProgressChart();
+    window.addEventListener('load', initializeWeeklyProgressChart, { once: true });
+
     const deleteUserModal = document.querySelector('#deleteUserModal');
     deleteUserModal?.addEventListener('show.bs.modal', (event) => {
         const trigger = event.relatedTarget;

@@ -4,7 +4,6 @@ require_once __DIR__ . '/app/helpers/auth.php';
 require_once __DIR__ . '/app/controllers/AuthController.php';
 
 start_session();
-require_guest();
 
 $errors = [];
 

@@ -55,6 +55,21 @@ final class ExerciseController
         return $this->exerciseModel->findByUserId($userId);
     }
 
+    public function dashboardSummary(int $userId, string $today): array
+    {
+        return $this->exerciseModel->dashboardSummary($userId, $today);
+    }
+
+    public function weeklyDistance(int $userId, string $weekStart, string $weekEnd): array
+    {
+        return $this->exerciseModel->weeklyDistance($userId, $weekStart, $weekEnd);
+    }
+
+    public function recentActivities(int $userId): array
+    {
+        return $this->exerciseModel->recentActivities($userId);
+    }
+
     public function exerciseTypes(): array
     {
         return self::EXERCISE_TYPES;

@@ -46,33 +46,29 @@ $hasExerciseError = ($flash['type'] ?? '') === 'danger' && $openModal === 'addEx
                 <div class="col-sm-6 col-xl-3">
                     <article class="dashboard-summary-card h-100">
                         <div class="dashboard-summary-icon"><i class="bi bi-activity" aria-hidden="true"></i></div>
-                        <span class="dashboard-label">Total exercises</span>
-                        <strong class="dashboard-summary-value">24</strong>
-                        <span class="dashboard-summary-note">All-time activities</span>
+                        <span class="dashboard-label">Today's distance</span>
+                        <strong class="dashboard-summary-value"><?= number_format((float) $dashboardSummary['today_distance'], 1) ?> km</strong>
                     </article>
                 </div>
                 <div class="col-sm-6 col-xl-3">
                     <article class="dashboard-summary-card h-100">
-                        <div class="dashboard-summary-icon"><i class="bi bi-fire" aria-hidden="true"></i></div>
-                        <span class="dashboard-label">Total calories burned</span>
-                        <strong class="dashboard-summary-value">8,460</strong>
-                        <span class="dashboard-summary-note">Estimated calories</span>
+                        <div class="dashboard-summary-icon"><i class="bi bi-clipboard2-pulse" aria-hidden="true"></i></div>
+                        <span class="dashboard-label">Total exercises</span>
+                        <strong class="dashboard-summary-value"><?= number_format((int) $dashboardSummary['total_exercises']) ?></strong>
                     </article>
                 </div>
                 <div class="col-sm-6 col-xl-3">
                     <article class="dashboard-summary-card h-100">
                         <div class="dashboard-summary-icon"><i class="bi bi-signpost-2" aria-hidden="true"></i></div>
                         <span class="dashboard-label">Total distance</span>
-                        <strong class="dashboard-summary-value">126.8 km</strong>
-                        <span class="dashboard-summary-note">Across all activities</span>
+                        <strong class="dashboard-summary-value"><?= number_format((float) $dashboardSummary['total_distance'], 1) ?> km</strong>
                     </article>
                 </div>
                 <div class="col-sm-6 col-xl-3">
                     <article class="dashboard-summary-card h-100">
-                        <div class="dashboard-summary-icon"><i class="bi bi-calendar-week" aria-hidden="true"></i></div>
-                        <span class="dashboard-label">This week's sessions</span>
-                        <strong class="dashboard-summary-value">4</strong>
-                        <span class="dashboard-summary-note">Goal: 5 sessions</span>
+                        <div class="dashboard-summary-icon"><i class="bi bi-person-heart" aria-hidden="true"></i></div>
+                        <span class="dashboard-label">Current BMI</span>
+                        <strong class="dashboard-summary-value"><?= $currentBmi === null ? '-' : number_format($currentBmi, 1) ?></strong>
                     </article>
                 </div>
             </div>
@@ -90,7 +86,7 @@ $hasExerciseError = ($flash['type'] ?? '') === 'danger' && $openModal === 'addEx
                             </button>
                         </div>
 
-                        <div class="table-responsive">
+                        <div class="dashboard-records-scroll table-responsive">
                             <table class="table dashboard-exercise-table align-middle mb-0">
                                 <caption class="visually-hidden">Your exercise records</caption>
                                 <thead>
@@ -101,13 +97,15 @@ $hasExerciseError = ($flash['type'] ?? '') === 'danger' && $openModal === 'addEx
                                         <th scope="col">End time</th>
                                         <th scope="col">Duration</th>
                                         <th scope="col">Distance</th>
-                                        <th scope="col">Calories</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <?php if ($exerciseRecords === []): ?>
                                         <tr>
-                                            <td class="exercise-records-empty" colspan="7">No exercise records yet. Add your first exercise to get started.</td>
+                                            <td class="exercise-records-empty" colspan="6">
+                                                <span>No exercise records yet.<br>Start your fitness journey today.</span>
+                                                <button class="btn btn-outline-primary mt-3" type="button" data-bs-toggle="modal" data-bs-target="#addExerciseModal">Add exercise</button>
+                                            </td>
                                         </tr>
                                     <?php else: ?>
                                         <?php foreach ($exerciseRecords as $record): ?>
@@ -118,7 +116,6 @@ $hasExerciseError = ($flash['type'] ?? '') === 'danger' && $openModal === 'addEx
                                                 <td><?= htmlspecialchars(substr($record['end_time'], 0, 5), ENT_QUOTES, 'UTF-8') ?></td>
                                                 <td><?= number_format((float) $record['duration'], 0) ?> min</td>
                                                 <td><?= $record['distance'] === null ? '—' : number_format((float) $record['distance'], 2) . ' km' ?></td>
-                                                <td><?= number_format((int) $record['calories']) ?> kcal</td>
                                             </tr>
                                         <?php endforeach; ?>
                                     <?php endif; ?>
@@ -130,39 +127,53 @@ $hasExerciseError = ($flash['type'] ?? '') === 'danger' && $openModal === 'addEx
             </div>
 
             <div class="row g-4 mt-1">
-                <div class="col-12">
-                    <section class="dashboard-panel" aria-labelledby="weeklyProgressTitle">
+                <div class="col-lg-7">
+                    <section class="dashboard-panel h-100" aria-labelledby="weeklyProgressTitle">
                         <p class="section-kicker mb-2">A steady view forward</p>
                         <h2 class="h3 fw-bold mb-2" id="weeklyProgressTitle">Weekly progress</h2>
-                        <p class="text-secondary mb-4">Your weekly activity chart will appear here in a future step.</p>
-                        <div class="chart-placeholder">
-                            <canvas id="weeklyProgressChart" aria-label="Weekly progress chart placeholder"></canvas>
-                            <div class="chart-placeholder-content">
-                                <i class="bi bi-bar-chart-line mb-2" aria-hidden="true"></i>
-                                <span>Chart.js placeholder</span>
+                        <p class="text-secondary mb-4">Distance recorded from Monday to Sunday.</p>
+                        <?php if (!$weeklyHasRecords): ?>
+                            <div class="dashboard-empty-state">
+                                <strong>No exercise records this week.</strong>
+                                <span>Start your fitness journey today!</span>
                             </div>
-                        </div>
+                        <?php else: ?>
+                            <div class="dashboard-chart">
+                                <canvas
+                                    id="weeklyProgressChart"
+                                    aria-label="Weekly distance progress chart"
+                                    data-chart-labels="<?= htmlspecialchars(json_encode($weeklyLabels), ENT_QUOTES, 'UTF-8') ?>"
+                                    data-chart-values="<?= htmlspecialchars(json_encode($weeklyDistances), ENT_QUOTES, 'UTF-8') ?>"
+                                ></canvas>
+                            </div>
+                        <?php endif; ?>
+                    </section>
+                </div>
+
+                <div class="col-lg-5">
+                    <section class="dashboard-panel h-100" aria-labelledby="recentActivitiesTitle">
+                        <p class="section-kicker mb-2">Keep your rhythm</p>
+                        <h2 class="h3 fw-bold mb-4" id="recentActivitiesTitle">Recent activities</h2>
+                        <?php if ($recentActivities === []): ?>
+                            <div class="dashboard-empty-state dashboard-empty-state-compact">
+                                <span>No recent activities.</span>
+                            </div>
+                        <?php else: ?>
+                            <div class="dashboard-recent-list">
+                                <?php foreach ($recentActivities as $activity): ?>
+                                    <article class="dashboard-recent-item">
+                                        <div>
+                                            <strong><?= htmlspecialchars($activity['exercise_type'], ENT_QUOTES, 'UTF-8') ?></strong>
+                                            <span><?= htmlspecialchars(date('d M Y', strtotime($activity['exercise_date'])), ENT_QUOTES, 'UTF-8') ?></span>
+                                        </div>
+                                        <span class="dashboard-recent-distance"><?= $activity['distance'] === null ? '—' : number_format((float) $activity['distance'], 1) . ' km' ?></span>
+                                    </article>
+                                <?php endforeach; ?>
+                            </div>
+                        <?php endif; ?>
                     </section>
                 </div>
             </div>
-
-            <section class="dashboard-panel quick-actions-panel mt-4" aria-labelledby="quickActionsTitle">
-                <div class="row align-items-center g-4">
-                    <div class="col-lg-4">
-                        <p class="section-kicker mb-2">Make your next move</p>
-                        <h2 class="h3 fw-bold mb-2" id="quickActionsTitle">Quick actions</h2>
-                        <p class="text-secondary mb-0">Shortcuts for the parts of your routine you use most.</p>
-                    </div>
-                    <div class="col-lg-8">
-                        <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
-                            <button class="btn btn-primary" type="button"><i class="bi bi-plus-lg me-2" aria-hidden="true"></i>Add exercise</button>
-                            <button class="btn btn-outline-primary" type="button"><i class="bi bi-clock-history me-2" aria-hidden="true"></i>View history</button>
-                            <button class="btn btn-outline-primary" type="button"><i class="bi bi-person me-2" aria-hidden="true"></i>Profile</button>
-                            <button class="btn btn-outline-primary" type="button"><i class="bi bi-share me-2" aria-hidden="true"></i>Shared records</button>
-                        </div>
-                    </div>
-                </div>
-            </section>
         </div>
     </section>
 </main>

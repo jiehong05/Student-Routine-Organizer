@@ -27,6 +27,63 @@ final class Exercise
         return $statement->fetchAll();
     }
 
+    public function dashboardSummary(int $userId, string $today): array
+    {
+        $statement = $this->database->prepare(
+            'SELECT COUNT(*) AS total_exercises,
+                    COALESCE(SUM(CASE WHEN exercise_date = :today THEN distance ELSE 0 END), 0) AS today_distance,
+                    COALESCE(SUM(distance), 0) AS total_distance
+             FROM exercises
+             WHERE user_id = :user_id'
+        );
+        $statement->execute([
+            'today' => $today,
+            'user_id' => $userId,
+        ]);
+
+        return $statement->fetch() ?: [
+            'total_exercises' => 0,
+            'today_distance' => 0,
+            'total_distance' => 0,
+        ];
+    }
+
+    public function weeklyDistance(int $userId, string $weekStart, string $weekEnd): array
+    {
+        $statement = $this->database->prepare(
+            'SELECT exercise_date,
+                    COALESCE(SUM(distance), 0) AS distance,
+                    COUNT(*) AS record_count
+             FROM exercises
+             WHERE user_id = :user_id
+               AND exercise_date BETWEEN :week_start AND :week_end
+             GROUP BY exercise_date
+             ORDER BY exercise_date ASC'
+        );
+        $statement->execute([
+            'user_id' => $userId,
+            'week_start' => $weekStart,
+            'week_end' => $weekEnd,
+        ]);
+
+        return $statement->fetchAll();
+    }
+
+    public function recentActivities(int $userId, int $limit = 5): array
+    {
+        $limit = max(1, min($limit, 5));
+        $statement = $this->database->prepare(
+            'SELECT exercise_type, exercise_date, distance
+             FROM exercises
+             WHERE user_id = :user_id
+             ORDER BY exercise_date DESC, start_time DESC, id DESC
+             LIMIT ' . $limit
+        );
+        $statement->execute(['user_id' => $userId]);
+
+        return $statement->fetchAll();
+    }
+
     public function create(array $exercise): int
     {
         $statement = $this->database->prepare(
