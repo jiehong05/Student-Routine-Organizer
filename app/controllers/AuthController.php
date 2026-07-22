@@ -82,6 +82,51 @@ final class AuthController
         redirect($intendedUrl ?? 'dashboard.php');
     }
 
+    public function forgotPassword(array $input): array
+    {
+        $email = strtolower(trim((string) ($input['email'] ?? '')));
+        $newPassword = (string) ($input['new_password'] ?? '');
+        $passwordConfirmation = (string) ($input['password_confirmation'] ?? '');
+        $errors = [];
+
+        if ($email === '') {
+            $errors['email'] = 'Email is required.';
+        }
+
+        if ($newPassword === '') {
+            $errors['new_password'] = 'New password is required.';
+        } elseif (strlen($newPassword) < 8) {
+            $errors['new_password'] = 'Password must be at least 8 characters.';
+        }
+
+        if ($passwordConfirmation === '') {
+            $errors['password_confirmation'] = 'Confirm password is required.';
+        } elseif ($passwordConfirmation !== $newPassword) {
+            $errors['password_confirmation'] = 'Passwords do not match.';
+        }
+
+        $user = $email === '' ? null : $this->userModel->findByEmail($email);
+
+        if ($email !== '' && $user === null) {
+            $errors['email'] = 'Email address not found.';
+        }
+
+        if ($errors === [] && password_verify($newPassword, $user['password'])) {
+            $errors['new_password'] = 'New password must be different from the current password.';
+        }
+
+        if ($errors !== []) {
+            return $errors;
+        }
+
+        $this->userModel->updatePassword(
+            (int) $user['id'],
+            password_hash($newPassword, PASSWORD_DEFAULT)
+        );
+
+        return [];
+    }
+
     private function sanitizeRegistrationInput(array $input): array
     {
         return [

@@ -15,7 +15,7 @@ $registerTargetWeight = $oldInput['target_weight'] ?? '';
 
 ?>
 <main>
-    <?php if ($flashMessage !== '' && !in_array($openModal, ['loginModal', 'registerModal'], true)): ?>
+    <?php if ($flashMessage !== '' && !in_array($openModal, ['loginModal', 'registerModal', 'forgotPasswordModal'], true)): ?>
         <div class="container pt-4">
             <div class="alert alert-<?= htmlspecialchars($flashType, ENT_QUOTES, 'UTF-8') ?> mb-0" role="alert">
                 <?= nl2br(htmlspecialchars($flashMessage, ENT_QUOTES, 'UTF-8')) ?>
@@ -138,13 +138,72 @@ $registerTargetWeight = $oldInput['target_weight'] ?? '';
                             <input class="form-check-input" type="checkbox" id="rememberMe" name="rememberMe">
                             <label class="form-check-label" for="rememberMe">Remember me</label>
                         </div>
-                        <a class="login-placeholder-link" href="#forgot-password" data-placeholder-link>Forgot password?</a>
+                        <a class="login-placeholder-link small" href="#forgotPasswordModal" data-modal-switch-target="#forgotPasswordModal">Forgot Password?</a>
                     </div>
 
                     <button class="btn btn-primary btn-lg w-100 login-submit-button" type="submit" id="loginUiButton">Login <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></button>
                 </form>
 
                 <p class="text-center text-secondary small mt-4 mb-0">New to FitTrack? <a class="login-placeholder-link fw-semibold" href="#registerModal" data-modal-switch-target="#registerModal">Register now</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-labelledby="forgotPasswordModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content login-modal-content">
+            <div class="modal-header border-0 px-4 px-sm-5 pt-4 pt-sm-5">
+                <div>
+                    <span class="login-modal-icon"><i class="bi bi-key" aria-hidden="true"></i></span>
+                    <h2 class="modal-title h3 fw-bold mt-3 mb-1" id="forgotPasswordModalLabel">Forgot Password</h2>
+                    <p class="text-secondary mb-0">Reset your password and get back to your routine.</p>
+                </div>
+                <button type="button" class="btn-close align-self-start" data-bs-dismiss="modal" aria-label="Close forgot password modal"></button>
+            </div>
+            <div class="modal-body px-4 px-sm-5 pb-4 pb-sm-5">
+                <?php if ($openModal === 'forgotPasswordModal' && $flashMessage !== ''): ?>
+                    <div class="alert alert-<?= htmlspecialchars($flashType, ENT_QUOTES, 'UTF-8') ?>" role="alert">
+                        <?= nl2br(htmlspecialchars($flashMessage, ENT_QUOTES, 'UTF-8')) ?>
+                    </div>
+                <?php endif; ?>
+
+                <form id="forgotPasswordForm" action="index.php" method="post" novalidate>
+                    <input type="hidden" name="action" value="forgot_password">
+                    <div class="mb-3">
+                        <label class="form-label" for="forgotPasswordEmail">Email address</label>
+                        <div class="input-group login-input-group">
+                            <span class="input-group-text" aria-hidden="true"><i class="bi bi-envelope"></i></span>
+                            <input class="form-control <?= isset($validationErrors['email']) && $openModal === 'forgotPasswordModal' ? 'is-invalid' : '' ?>" type="email" id="forgotPasswordEmail" name="email" value="<?= htmlspecialchars($loginEmail, ENT_QUOTES, 'UTF-8') ?>" placeholder="you@example.com" autocomplete="email" required>
+                            <div class="invalid-feedback"><?= htmlspecialchars($validationErrors['email'] ?? 'Email is required.', ENT_QUOTES, 'UTF-8') ?></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="forgotPasswordNew">New password</label>
+                        <div class="input-group login-input-group password-input-group">
+                            <span class="input-group-text" aria-hidden="true"><i class="bi bi-lock"></i></span>
+                            <input class="form-control <?= isset($validationErrors['new_password']) && $openModal === 'forgotPasswordModal' ? 'is-invalid' : '' ?>" type="password" id="forgotPasswordNew" name="new_password" placeholder="Create a new password" autocomplete="new-password" required minlength="8">
+                            <button class="btn password-toggle" type="button" data-password-toggle="forgotPasswordNew" aria-label="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button>
+                            <div class="invalid-feedback"><?= htmlspecialchars($validationErrors['new_password'] ?? 'New password is required.', ENT_QUOTES, 'UTF-8') ?></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label" for="forgotPasswordConfirmation">Confirm password</label>
+                        <div class="input-group login-input-group password-input-group">
+                            <span class="input-group-text" aria-hidden="true"><i class="bi bi-shield-check"></i></span>
+                            <input class="form-control <?= isset($validationErrors['password_confirmation']) && $openModal === 'forgotPasswordModal' ? 'is-invalid' : '' ?>" type="password" id="forgotPasswordConfirmation" name="password_confirmation" placeholder="Repeat your new password" autocomplete="new-password" required minlength="8">
+                            <button class="btn password-toggle" type="button" data-password-toggle="forgotPasswordConfirmation" aria-label="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button>
+                            <div class="invalid-feedback"><?= htmlspecialchars($validationErrors['password_confirmation'] ?? 'Confirm password is required.', ENT_QUOTES, 'UTF-8') ?></div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <button class="btn btn-outline-secondary" type="button" data-modal-switch-target="#loginModal">Cancel</button>
+                        <button class="btn btn-primary" type="submit">Reset Password</button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
