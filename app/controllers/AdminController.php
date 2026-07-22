@@ -59,6 +59,7 @@ final class AdminController
                 'first_name' => $user['first_name'],
                 'last_name' => $user['last_name'],
                 'email' => $user['email'],
+                'phone_number' => $user['phone_number'],
                 'gender' => $user['gender'],
                 'date_of_birth' => $user['date_of_birth'],
                 'height' => (float) $user['height'],
@@ -101,6 +102,7 @@ final class AdminController
             'first_name' => (string) ($user['first_name'] ?? ''),
             'last_name' => (string) ($user['last_name'] ?? ''),
             'email' => (string) ($user['email'] ?? ''),
+            'phone_number' => (string) ($user['phone_number'] ?? ''),
             'gender' => (string) ($user['gender'] ?? ''),
             'date_of_birth' => (string) ($user['date_of_birth'] ?? ''),
             'height' => (string) ($user['height'] ?? ''),
@@ -115,6 +117,7 @@ final class AdminController
             'first_name' => trim((string) ($input['first_name'] ?? '')),
             'last_name' => trim((string) ($input['last_name'] ?? '')),
             'email' => trim((string) ($input['email'] ?? '')),
+            'phone_number' => trim((string) ($input['phone_number'] ?? '')),
             'gender' => trim((string) ($input['gender'] ?? '')),
             'date_of_birth' => trim((string) ($input['date_of_birth'] ?? '')),
             'height' => trim((string) ($input['height'] ?? '')),
@@ -139,6 +142,12 @@ final class AdminController
             $errors['email'] = 'Please enter the email address.';
         } elseif (filter_var($user['email'], FILTER_VALIDATE_EMAIL) === false) {
             $errors['email'] = 'Please enter a valid email address.';
+        }
+
+        if ($user['phone_number'] === '') {
+            $errors['phone_number'] = 'Please enter the phone number.';
+        } elseif (!preg_match('/^\d{8,15}$/', $user['phone_number'])) {
+            $errors['phone_number'] = 'Phone number must contain 8 to 15 digits.';
         }
 
         if (!in_array($user['gender'], self::GENDERS, true)) {

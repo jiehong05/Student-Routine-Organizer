@@ -6,6 +6,7 @@ $loginEmail = $oldInput['email'] ?? '';
 $registerFirstName = $oldInput['first_name'] ?? '';
 $registerLastName = $oldInput['last_name'] ?? '';
 $registerEmail = $oldInput['email'] ?? '';
+$registerPhoneNumber = $oldInput['phone_number'] ?? '';
 $registerGender = $oldInput['gender'] ?? '';
 $registerDateOfBirth = $oldInput['date_of_birth'] ?? '';
 $registerHeight = $oldInput['height'] ?? '';
@@ -186,6 +187,15 @@ $registerTargetWeight = $oldInput['target_weight'] ?? '';
                                 <span class="input-group-text" aria-hidden="true"><i class="bi bi-envelope"></i></span>
                             <input class="form-control <?= isset($validationErrors['email']) && $openModal === 'registerModal' ? 'is-invalid' : '' ?>" type="email" id="registerEmail" name="email" value="<?= htmlspecialchars($registerEmail, ENT_QUOTES, 'UTF-8') ?>" placeholder="you@example.com" autocomplete="email" required>
                             <div class="invalid-feedback"><?= htmlspecialchars($validationErrors['email'] ?? 'Please enter your email address.', ENT_QUOTES, 'UTF-8') ?></div>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label" for="registerPhoneNumber">Phone number</label>
+                            <div class="input-group login-input-group">
+                                <span class="input-group-text" aria-hidden="true"><i class="bi bi-telephone"></i></span>
+                                <input class="form-control <?= isset($validationErrors['phone_number']) && $openModal === 'registerModal' ? 'is-invalid' : '' ?>" type="tel" id="registerPhoneNumber" name="phone_number" value="<?= htmlspecialchars($registerPhoneNumber, ENT_QUOTES, 'UTF-8') ?>" placeholder="8 to 15 digits" inputmode="numeric" autocomplete="tel" required>
+                                <div class="invalid-feedback"><?= htmlspecialchars($validationErrors['phone_number'] ?? 'Phone number must contain 8 to 15 digits.', ENT_QUOTES, 'UTF-8') ?></div>
                             </div>
                         </div>
 
