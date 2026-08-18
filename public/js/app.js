@@ -1,97 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-    let weeklyChartInstance = null;
-
-    const getStoredTheme = () => {
-        try {
-            const savedTheme = localStorage.getItem('fittrack-theme');
-
-            return savedTheme === 'dark' ? 'dark' : 'light';
-        } catch (error) {
-            return 'light';
-        }
-    };
-
-    const updateThemeToggleState = (theme) => {
-        document.querySelectorAll('[data-theme-toggle]').forEach((toggle) => {
-            const isDark = theme === 'dark';
-            toggle.setAttribute('aria-checked', isDark ? 'true' : 'false');
-            toggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
-        });
-    };
-
-    const updateChartTheme = (theme) => {
-        if (!weeklyChartInstance) {
-            return;
-        }
-
-        const isDark = theme === 'dark';
-        const axisColor = '#CBD5E1';
-        const gridColor = 'rgba(255, 255, 255, 0.12)';
-        const scales = weeklyChartInstance.options.scales;
-        scales.x = scales.x || {};
-        scales.y = scales.y || {};
-        scales.x.grid = scales.x.grid || {};
-        scales.x.ticks = scales.x.ticks || {};
-        scales.y.grid = scales.y.grid || {};
-        scales.y.ticks = scales.y.ticks || {};
-        scales.y.title = scales.y.title || {};
-
-        if (isDark) {
-            scales.x.grid.color = gridColor;
-            scales.x.ticks.color = axisColor;
-            scales.y.grid.color = gridColor;
-            scales.y.ticks.color = axisColor;
-            scales.y.title.color = axisColor;
-            weeklyChartInstance.options.plugins.tooltip.backgroundColor = '#1E293B';
-            weeklyChartInstance.options.plugins.tooltip.titleColor = '#FFFFFF';
-            weeklyChartInstance.options.plugins.tooltip.bodyColor = axisColor;
-            weeklyChartInstance.options.plugins.tooltip.borderColor = '#334155';
-        } else {
-            delete scales.x.grid.color;
-            delete scales.x.ticks.color;
-            delete scales.y.grid.color;
-            delete scales.y.ticks.color;
-            delete scales.y.title.color;
-            delete weeklyChartInstance.options.plugins.tooltip.backgroundColor;
-            delete weeklyChartInstance.options.plugins.tooltip.titleColor;
-            delete weeklyChartInstance.options.plugins.tooltip.bodyColor;
-            delete weeklyChartInstance.options.plugins.tooltip.borderColor;
-        }
-
-        weeklyChartInstance.update();
-    };
-
-    const setTheme = (theme, persist = true) => {
-        const nextTheme = theme === 'dark' ? 'dark' : 'light';
-        document.documentElement.dataset.theme = nextTheme;
-
-        if (persist) {
-            try {
-                localStorage.setItem('fittrack-theme', nextTheme);
-            } catch (error) {
-                // Theme remains active for this page when storage is unavailable.
-            }
-        }
-
-        updateThemeToggleState(nextTheme);
-        updateChartTheme(nextTheme);
-    };
-
-    setTheme(getStoredTheme(), false);
-
-    document.querySelectorAll('[data-theme-toggle]').forEach((toggle) => {
-        toggle.addEventListener('click', () => {
-            const currentTheme = document.documentElement.dataset.theme || 'light';
-            setTheme(currentTheme === 'dark' ? 'light' : 'dark');
-        });
-    });
-
-    window.addEventListener('storage', (event) => {
-        if (event.key === 'fittrack-theme') {
-            setTheme(event.newValue === 'dark' ? 'dark' : 'light', false);
-        }
-    });
-
     const navigation = document.querySelector('#mainNavigation');
     const navigationLinks = [...document.querySelectorAll('[data-section]')];
     const sections = navigationLinks
@@ -296,7 +203,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const chartLabels = JSON.parse(weeklyProgressChart.dataset.chartLabels || '[]');
         const chartValues = JSON.parse(weeklyProgressChart.dataset.chartValues || '[]');
 
-        weeklyChartInstance = new window.Chart(weeklyProgressChart, {
+        new window.Chart(weeklyProgressChart, {
             type: 'line',
             data: {
                 labels: chartLabels,
@@ -340,7 +247,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         weeklyProgressChart.dataset.chartInitialized = 'true';
-        updateChartTheme(document.documentElement.dataset.theme || 'light');
     };
 
     initializeWeeklyProgressChart();

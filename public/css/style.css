@@ -13,14 +13,6 @@
     --fittrack-shadow: 0 1rem 2.5rem rgba(20, 33, 61, 0.08);
 }
 
-html[data-theme="dark"] {
-    --fittrack-ink: #ffffff;
-    --fittrack-muted: #94a3b8;
-    --fittrack-border: #334155;
-    --fittrack-light: #0f172a;
-    --fittrack-green-soft: rgba(49, 184, 123, 0.16);
-}
-
 /* ========================================
    Global styles
    ======================================== */
@@ -234,22 +226,34 @@ button:focus-visible {
 }
 
 .dashboard-welcome-section {
-    background: #ffffff;
-    border-bottom: 1px solid var(--fittrack-border);
+    background: linear-gradient(125deg, var(--fittrack-blue-dark), var(--fittrack-blue) 56%, var(--fittrack-green));
+    border-bottom: 0;
+    color: #ffffff;
 }
 
 .dashboard-welcome-copy {
-    color: var(--fittrack-muted);
+    color: rgba(255, 255, 255, 0.82);
     font-size: 1.05rem;
     line-height: 1.75;
     max-width: 640px;
 }
 
+.dashboard-welcome-section .section-kicker {
+    color: #baf2d5;
+}
+
 .dashboard-date-card {
-    background: var(--fittrack-light);
-    border: 1px solid var(--fittrack-border);
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
     border-radius: 1rem;
+    box-shadow: 0 1.5rem 4rem rgba(10, 31, 78, 0.2);
     padding: 1rem 1.15rem;
+    backdrop-filter: blur(12px);
+}
+
+.dashboard-date-card .dashboard-label,
+.dashboard-date-card strong {
+    color: #ffffff;
 }
 
 .dashboard-date-icon,
@@ -1065,288 +1069,5 @@ button:focus-visible {
     *::before,
     *::after {
         transition-duration: 0.01ms !important;
-    }
-}
-
-/* ========================================
-   Theme toggle
-   ======================================== */
-.theme-toggle-control {
-    align-items: center;
-    display: inline-flex;
-    gap: 0.35rem;
-}
-
-.theme-toggle-symbol {
-    color: var(--fittrack-muted);
-    font-size: 0.85rem;
-}
-
-.theme-toggle {
-    background: transparent;
-    border: 0;
-    padding: 0;
-}
-
-.theme-toggle-track {
-    background: var(--fittrack-border);
-    border: 1px solid var(--fittrack-border);
-    border-radius: 999px;
-    display: block;
-    height: 1.55rem;
-    position: relative;
-    transition: background-color 0.3s ease, border-color 0.3s ease;
-    width: 3rem;
-}
-
-.theme-toggle-thumb {
-    background: #ffffff;
-    border-radius: 50%;
-    box-shadow: 0 0.1rem 0.3rem rgba(20, 33, 61, 0.25);
-    height: 1.15rem;
-    left: 0.15rem;
-    position: absolute;
-    top: 0.14rem;
-    transform: translateX(0);
-    transition: transform 0.3s ease;
-    width: 1.15rem;
-}
-
-.theme-toggle[aria-checked="true"] .theme-toggle-track {
-    background: var(--fittrack-blue);
-    border-color: var(--fittrack-blue);
-}
-
-.theme-toggle[aria-checked="true"] .theme-toggle-thumb {
-    transform: translateX(1.4rem);
-}
-
-.theme-toggle:focus-visible {
-    outline: 3px solid rgba(49, 184, 123, 0.55);
-    outline-offset: 3px;
-}
-
-/* ========================================
-   Dark theme
-   ======================================== */
-html[data-theme="dark"] body {
-    background: #0f172a;
-    color: #ffffff;
-}
-
-html[data-theme="dark"] .navbar.bg-white {
-    background: #111827 !important;
-}
-
-html[data-theme="dark"] .navbar-toggler {
-    border-color: #334155;
-}
-
-html[data-theme="dark"] .navbar-toggler-icon {
-    filter: invert(1) grayscale(100%) brightness(200%);
-}
-
-html[data-theme="dark"] .navbar-brand,
-html[data-theme="dark"] .footer-brand,
-html[data-theme="dark"] .nav-link,
-html[data-theme="dark"] .nav-action {
-    color: #cbd5e1;
-}
-
-html[data-theme="dark"] .navbar-brand:hover,
-html[data-theme="dark"] .navbar-brand:focus,
-html[data-theme="dark"] .footer-brand:hover,
-html[data-theme="dark"] .footer-brand:focus,
-html[data-theme="dark"] .nav-link:hover,
-html[data-theme="dark"] .nav-link.active,
-html[data-theme="dark"] .nav-action:hover {
-    color: var(--fittrack-blue);
-}
-
-html[data-theme="dark"] .dashboard-page,
-html[data-theme="dark"] .profile-page,
-html[data-theme="dark"] .share-page,
-html[data-theme="dark"] .admin-page,
-html[data-theme="dark"] .dashboard-welcome-section,
-html[data-theme="dark"] .profile-welcome-section,
-html[data-theme="dark"] .share-content-section,
-html[data-theme="dark"] .admin-content-section {
-    background: #0f172a;
-}
-
-html[data-theme="dark"] .dashboard-date-card,
-html[data-theme="dark"] .dashboard-summary-card,
-html[data-theme="dark"] .dashboard-panel,
-html[data-theme="dark"] .share-activity-card,
-html[data-theme="dark"] .share-empty-state,
-html[data-theme="dark"] .admin-stat-card,
-html[data-theme="dark"] .admin-panel-card,
-html[data-theme="dark"] .profile-card,
-html[data-theme="dark"] .profile-welcome-section,
-html[data-theme="dark"] .dashboard-welcome-section {
-    background: #1e293b;
-    border-color: #334155;
-    color: #ffffff;
-}
-
-html[data-theme="dark"] .hero-section {
-    background: linear-gradient(125deg, #0b1220, #111827 56%, #1e3a8a);
-}
-
-html[data-theme="dark"] .features-section,
-html[data-theme="dark"] .site-footer {
-    background: #111827;
-    border-color: #334155;
-}
-
-html[data-theme="dark"] .feature-card {
-    background: #1e293b;
-    border-color: #334155;
-    color: #ffffff;
-}
-
-html[data-theme="dark"] .dashboard-summary-card,
-html[data-theme="dark"] .dashboard-panel,
-html[data-theme="dark"] .share-activity-card,
-html[data-theme="dark"] .share-empty-state,
-html[data-theme="dark"] .admin-stat-card,
-html[data-theme="dark"] .admin-panel-card,
-html[data-theme="dark"] .feature-card,
-html[data-theme="dark"] .login-modal-content {
-    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
-}
-
-html[data-theme="dark"] .text-secondary {
-    color: #cbd5e1 !important;
-}
-
-html[data-theme="dark"] .text-muted,
-html[data-theme="dark"] .dashboard-summary-note,
-html[data-theme="dark"] .dashboard-recent-item span,
-html[data-theme="dark"] .share-card-label,
-html[data-theme="dark"] .share-card-date,
-html[data-theme="dark"] .admin-intro {
-    color: #94a3b8 !important;
-}
-
-html[data-theme="dark"] .form-control,
-html[data-theme="dark"] .form-select,
-html[data-theme="dark"] textarea,
-html[data-theme="dark"] .input-group-text,
-html[data-theme="dark"] .password-toggle {
-    background-color: #1e293b;
-    border-color: #334155;
-    color: #ffffff;
-}
-
-html[data-theme="dark"] .form-control::placeholder,
-html[data-theme="dark"] .form-select::placeholder,
-html[data-theme="dark"] textarea::placeholder {
-    color: #94a3b8;
-}
-
-html[data-theme="dark"] .form-label,
-html[data-theme="dark"] .form-check-label,
-html[data-theme="dark"] .modal-title,
-html[data-theme="dark"] .modal-body,
-html[data-theme="dark"] .modal-footer,
-html[data-theme="dark"] .profile-detail-item strong,
-html[data-theme="dark"] .profile-account-item strong,
-html[data-theme="dark"] .dashboard-recent-item strong,
-html[data-theme="dark"] .share-activity-card h2,
-html[data-theme="dark"] .feature-card h3,
-html[data-theme="dark"] .feature-card p {
-    color: #ffffff;
-}
-
-html[data-theme="dark"] .modal-content {
-    background: #1e293b;
-    border-color: #334155;
-    color: #ffffff;
-}
-
-html[data-theme="dark"] .modal-header,
-html[data-theme="dark"] .modal-footer {
-    border-color: #334155;
-}
-
-html[data-theme="dark"] .btn-close {
-    filter: invert(1) grayscale(100%) brightness(200%);
-}
-
-html[data-theme="dark"] .table,
-html[data-theme="dark"] .dashboard-exercise-table,
-html[data-theme="dark"] .admin-users-table {
-    --bs-table-bg: #0f172a;
-    --bs-table-color: #cbd5e1;
-    --bs-table-border-color: #334155;
-    color: #cbd5e1;
-}
-
-html[data-theme="dark"] .dashboard-exercise-table thead th,
-html[data-theme="dark"] .admin-users-table thead th {
-    background: #1e293b;
-    color: #cbd5e1;
-}
-
-html[data-theme="dark"] .dashboard-exercise-table tbody tr:hover,
-html[data-theme="dark"] .admin-users-table tbody tr:hover {
-    background: #1e293b;
-}
-
-html[data-theme="dark"] .share-tabs {
-    border-color: #334155;
-}
-
-html[data-theme="dark"] .share-tabs .nav-link {
-    color: #cbd5e1;
-}
-
-html[data-theme="dark"] .share-tabs .nav-link.active {
-    background: #1e293b;
-    border-color: #334155 #334155 #1e293b;
-    color: #ffffff;
-}
-
-html[data-theme="dark"] .alert-success {
-    background-color: rgba(49, 184, 123, 0.16);
-    border-color: rgba(49, 184, 123, 0.45);
-    color: #a7f3d0;
-}
-
-html[data-theme="dark"] .alert-danger {
-    background-color: rgba(248, 113, 113, 0.16);
-    border-color: rgba(248, 113, 113, 0.45);
-    color: #fecaca;
-}
-
-html[data-theme="dark"] .dashboard-chart,
-html[data-theme="dark"] .profile-input-group .input-group-text {
-    border-color: #334155;
-}
-
-body,
-.navbar,
-.feature-card,
-.dashboard-summary-card,
-.dashboard-panel,
-.share-activity-card,
-.share-empty-state,
-.admin-stat-card,
-.admin-panel-card,
-.site-footer,
-.form-control,
-.form-select,
-textarea,
-.input-group-text,
-.modal-content,
-.table {
-    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
-}
-
-@media (max-width: 991.98px) {
-    .theme-toggle-control {
-        justify-content: flex-start;
-        margin: 0.5rem 0;
     }
 }

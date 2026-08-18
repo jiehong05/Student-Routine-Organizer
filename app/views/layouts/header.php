@@ -18,19 +18,6 @@ $brandUrl = $authenticated ? 'dashboard.php' : 'index.php';
     <meta name="description" content="FitTrack helps you build a consistent exercise routine.">
     <title>FitTrack | <?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?></title>
 
-    <script>
-        (() => {
-            try {
-                const savedTheme = localStorage.getItem('fittrack-theme');
-
-                if (savedTheme === 'light' || savedTheme === 'dark') {
-                    document.documentElement.dataset.theme = savedTheme;
-                }
-            } catch (error) {
-                // Fall back to the default light theme when storage is unavailable.
-            }
-        })();
-    </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="public/css/style.css?v=10-final" rel="stylesheet">
@@ -61,13 +48,6 @@ $brandUrl = $authenticated ? 'dashboard.php' : 'index.php';
                             <?php endif; ?>
                         </ul>
                         <div class="d-flex flex-column flex-lg-row gap-2 align-items-lg-center">
-                            <div class="theme-toggle-control" aria-label="Theme selection">
-                                <i class="bi bi-sun-fill theme-toggle-symbol" aria-hidden="true"></i>
-                                <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Switch to dark theme" data-theme-toggle>
-                                    <span class="theme-toggle-track"><span class="theme-toggle-thumb"></span></span>
-                                </button>
-                                <i class="bi bi-moon-fill theme-toggle-symbol" aria-hidden="true"></i>
-                            </div>
                             <span class="small text-secondary">Hi, <?= htmlspecialchars($user['full_name'] ?? 'Member', ENT_QUOTES, 'UTF-8') ?></span>
                             <a class="btn btn-link nav-action" href="logout.php">Logout</a>
                         </div>
@@ -79,13 +59,6 @@ $brandUrl = $authenticated ? 'dashboard.php' : 'index.php';
                         </ul>
 
                         <div class="d-flex flex-column flex-lg-row gap-2 align-items-lg-center">
-                            <div class="theme-toggle-control" aria-label="Theme selection">
-                                <i class="bi bi-sun-fill theme-toggle-symbol" aria-hidden="true"></i>
-                                <button class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Switch to dark theme" data-theme-toggle>
-                                    <span class="theme-toggle-track"><span class="theme-toggle-thumb"></span></span>
-                                </button>
-                                <i class="bi bi-moon-fill theme-toggle-symbol" aria-hidden="true"></i>
-                            </div>
                             <button class="btn btn-link nav-action" type="button" data-bs-toggle="modal" data-bs-target="#loginModal">Login</button>
                             <button class="btn btn-primary px-4" type="button" data-bs-toggle="modal" data-bs-target="#registerModal">Register</button>
                         </div>
