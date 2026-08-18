@@ -484,8 +484,17 @@ button:focus-visible {
 }
 
 .profile-welcome-section {
-    background: #ffffff;
-    border-bottom: 1px solid var(--fittrack-border);
+    background: linear-gradient(125deg, var(--fittrack-blue-dark), var(--fittrack-blue) 56%, var(--fittrack-green));
+    border-bottom: 0;
+    color: #ffffff;
+}
+
+.profile-welcome-section .section-kicker {
+    color: #baf2d5;
+}
+
+.profile-welcome-section h1 {
+    color: #ffffff;
 }
 
 .profile-content-section {
@@ -827,12 +836,21 @@ button:focus-visible {
 }
 
 .share-hero-section {
-    background: #ffffff;
-    border-bottom: 1px solid var(--fittrack-border);
+    background: linear-gradient(125deg, var(--fittrack-blue-dark), var(--fittrack-blue) 56%, var(--fittrack-green));
+    border-bottom: 0;
+    color: #ffffff;
+}
+
+.share-hero-section .section-kicker {
+    color: #baf2d5;
+}
+
+.share-hero-section h1 {
+    color: #ffffff;
 }
 
 .share-intro {
-    color: var(--fittrack-muted);
+    color: rgba(255, 255, 255, 0.82);
     font-size: 1.05rem;
     line-height: 1.75;
     max-width: 640px;
