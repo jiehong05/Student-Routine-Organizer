@@ -1,9 +1,10 @@
 <?php
 
-require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/app/config/database.php';
+$pdo = Database::connection();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: index.php');
+    header('Location: Money_Tracker.php');
     exit;
 }
 
@@ -48,7 +49,7 @@ try {
         $amount
     ]);
 
-    header('Location: index.php');
+    header('Location: Money_Tracker.php');
     exit;
 
 } catch (PDOException $e) {
