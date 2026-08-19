@@ -1,0 +1,978 @@
+:root {
+    --fittrack-blue: #1d5ed1;
+    --fittrack-blue-dark: #123d91;
+    --fittrack-blue-light: #eff6ff;
+    --fittrack-green: #31b87b;
+    --fittrack-green-soft: #e6f6ef;
+    --fittrack-red: #dc2626;
+    --fittrack-red-soft: #fef2f2;
+    --fittrack-yellow: #d97706;
+    --fittrack-yellow-soft: #fef3c7;
+    --fittrack-ink: #14213d;
+    --fittrack-muted: #64748b;
+    --fittrack-border: #e3eaf3;
+    --fittrack-light: #f4f8fc;
+    --fittrack-white: #ffffff;
+    --fittrack-shadow: 0 1rem 2.5rem rgba(20, 33, 61, 0.08);
+}
+
+/* Enable smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--fittrack-light);
+    color: var(--fittrack-ink);
+    font-family: "Outfit", sans-serif;
+}
+
+/* ======================================================
+   DASHBOARD HERO SECTION
+====================================================== */
+
+
+.dashboard-hero {
+    width: 100%;
+    min-height: 360px;
+    padding: 55px 70px;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+    color: var(--fittrack-white);
+
+    /* Gradient utilizing variables */
+    background: linear-gradient(
+        110deg,
+        var(--fittrack-blue-dark) 0%,
+        var(--fittrack-blue) 45%,
+        #24a6b1 80%,
+        var(--fittrack-green) 100%
+    );
+
+    box-shadow: 0 10px 35px rgba(18, 61, 145, 0.25);
+}
+
+/* Decorative Glows & Rings */
+.dashboard-hero::before {
+    content: "";
+    position: absolute;
+    width: 650px;
+    height: 650px;
+    right: -160px;
+    top: -180px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.10) 0%,
+        rgba(255, 255, 255, 0.04) 35%,
+        transparent 70%
+    );
+    pointer-events: none;
+}
+
+.dashboard-hero::after {
+    content: "";
+    position: absolute;
+    width: 620px;
+    height: 620px;
+    right: -180px;
+    bottom: -400px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    box-shadow: 
+        0 0 0 55px rgba(255, 255, 255, 0.035),
+        0 0 0 110px rgba(255, 255, 255, 0.025),
+        0 0 0 165px rgba(255, 255, 255, 0.018);
+    pointer-events: none;
+}
+
+.dashboard-hero .hero-rings {
+    position: absolute;
+    width: 480px;
+    height: 480px;
+    right: -70px;
+    bottom: -310px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow: 
+        0 0 0 45px rgba(255, 255, 255, 0.035),
+        0 0 0 90px rgba(255, 255, 255, 0.025);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Content Layer */
+.dashboard-hero .greeting-header,
+.dashboard-hero .progress-header {
+    position: relative;
+    z-index: 5;
+}
+
+/* Greeting Left */
+.dashboard-hero .greeting-header {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    margin: 50px 0;
+    flex: 1;
+}
+
+.dashboard-hero .hero-label {
+    display: inline-block;
+    margin-bottom: 14px;
+    font-family: "Outfit", sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.dashboard-hero .greeting-header h1 {
+    margin: 0 0 20px 0;
+    font-family: "Outfit", sans-serif;
+    font-size: clamp(2.5rem, 4vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    color: var(--fittrack-white);
+    max-width: 750px;
+}
+
+.dashboard-hero .greeting-header p {
+    margin: 0 0 20px 0;
+    font-family: "Outfit", sans-serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.85);
+    max-width: 650px;
+}
+
+.dashboard-hero .hero-date {
+    font-family: "Outfit", sans-serif;
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+/* Progress Header Right */
+.dashboard-hero .progress-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    color: var(--fittrack-white);
+    background-color: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    padding: 2.5rem;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.progress-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+}
+
+.dashboard-hero .progress-header-title {
+    text-align: right;
+}
+
+.dashboard-hero .progress-header-title h2 {
+    margin: 5px 0;
+    font-family: "Outfit", sans-serif;
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -2px;
+    color: var(--fittrack-white);
+}
+
+.dashboard-hero .progress-header-title h2 span {
+    font-size: 2rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.dashboard-hero .progress-header-title p {
+    margin: 8px 0 0;
+    font-family: "Outfit", sans-serif;
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Circular Progress Component */
+.dashboard-hero .hero-progress-circle {
+    width: 140px;
+    height: 140px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background: conic-gradient(
+        var(--fittrack-green) var(--progress),
+        rgba(255, 255, 255, 0.20) var(--progress)
+    );
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.dashboard-hero .hero-progress-circle::before {
+    content: "";
+    position: absolute;
+    width: 108px;
+    height: 108px;
+    border-radius: 50%;
+    background: var(--fittrack-blue);
+}
+
+.dashboard-hero .hero-progress-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    font-family: "Outfit", sans-serif;
+}
+
+.dashboard-hero .hero-progress-content strong {
+    display: block;
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--fittrack-white);
+}
+
+.dashboard-hero .hero-progress-content span {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+/* Stat Boxes */
+.hero-stats-boxes {
+    display: flex;
+    gap: 1rem;
+    width: 100%;
+}
+
+.stat-box {
+    flex: 1;
+    padding: 0.85rem 1.1rem;
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(5px);
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-number {
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--fittrack-white);
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.completed-box {
+    border-left: 4px solid var(--fittrack-green);
+}
+
+.failed-box {
+    border-left: 4px solid var(--fittrack-red);
+}
+
+/* Section Header Button */
+.hero-section-action {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 10px;
+}
+
+.btn-start-tracking {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--fittrack-white);
+    color: var(--fittrack-ink);
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s ease-in-out;
+    font-family: "Outfit", sans-serif;
+    font-weight: 700;
+}
+
+.btn-start-tracking:hover {
+    background-color: var(--fittrack-light);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    color: var(--fittrack-blue-dark);
+}
+
+.btn-start-tracking i {
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+/* ======================================================
+   HABIT TRACKER SECTION
+====================================================== */
+
+.habit-container {
+    padding: 2rem 2.5rem 4rem;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.habit-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding: 0 0.5rem;
+}
+
+.habit-section-header h2 {
+    font-family: "Outfit", sans-serif;
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: var(--fittrack-ink);
+    letter-spacing: -0.5px;
+    margin: 0 0 0.25rem 0;
+}
+
+.habit-section-header p {
+    font-family: "Outfit", sans-serif;
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--fittrack-muted);
+    margin: 0;
+}
+
+.btn-add-habit {
+    font-family: "Outfit", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    background-color: var(--fittrack-blue);
+    color: var(--fittrack-white);
+    border: none;
+    padding: 0.75rem 1.4rem;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    box-shadow: 0 4px 15px rgba(29, 94, 209, 0.25);
+    transition: all 0.2s ease-in-out;
+    cursor: pointer;
+}
+
+.btn-add-habit:hover {
+    background-color: var(--fittrack-blue-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(18, 61, 145, 0.3);
+    color: var(--fittrack-white);
+}
+
+/* Table Wrapper */
+.habit-table-wrapper {
+    background: var(--fittrack-white);
+    border-radius: 20px;
+    border: 1px solid var(--fittrack-border);
+    box-shadow: var(--fittrack-shadow);
+    overflow: hidden;
+    padding: 0.5rem;
+}
+
+.habit-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: var(--fittrack-ink);
+    font-family: "Outfit", sans-serif;
+}
+
+.habit-table th {
+    background: var(--fittrack-light);
+    color: var(--fittrack-muted);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    padding: 1.2rem 1.5rem;
+    border-bottom: 2px solid var(--fittrack-border);
+    text-align: left;
+}
+
+.habit-table th:first-child {
+    border-top-left-radius: 14px;
+}
+
+.habit-table th:last-child {
+    border-top-right-radius: 14px;
+    text-align: center;
+}
+
+.habit-table td {
+    padding: 1.2rem 1.5rem;
+    font-size: 1.05rem;
+    font-weight: 500;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--fittrack-border);
+}
+
+.habit-table tr:last-child td {
+    border-bottom: none;
+}
+
+.habit-table tr:hover td {
+    background-color: var(--fittrack-light);
+}
+
+.habit-title {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-weight: 700;
+    color: var(--fittrack-ink);
+    font-size: 1.1rem;
+}
+
+.habit-icon {
+    font-size: 1.3rem;
+    color: var(--fittrack-blue);
+    background: var(--fittrack-blue-light);
+    padding: 0.5rem;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Badges */
+.category-badge {
+    background: var(--fittrack-light);
+    color: var(--fittrack-muted);
+    padding: 0.35rem 0.75rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: 1px solid var(--fittrack-border);
+}
+
+.status-badge {
+    padding: 0.4rem 0.85rem;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.status-completed {
+    background: var(--fittrack-green-soft);
+    color: var(--fittrack-green);
+    border: 1px solid rgba(49, 184, 123, 0.3);
+}
+
+.status-pending {
+    background: var(--fittrack-yellow-soft);
+    color: var(--fittrack-yellow);
+    border: 1px solid rgba(217, 119, 6, 0.3);
+}
+
+.habit-table td:last-child {
+    text-align: center;
+}
+
+.btn-icon {
+    background: var(--fittrack-light);
+    border: 1px solid var(--fittrack-border);
+    color: var(--fittrack-muted);
+    padding: 0.5rem 0.7rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+}
+
+.btn-icon:hover {
+    background: var(--fittrack-blue);
+    color: var(--fittrack-white);
+    border-color: var(--fittrack-blue);
+    transform: translateY(-2px);
+}
+
+.habit-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.btn-complete {
+    color: #16a34a;
+    background: rgba(34, 197, 94, 0.10);
+}
+
+.btn-complete:hover {
+    color: white;
+    background: #16a34a;
+    transform: translateY(-2px);
+}
+
+.btn-edit-habit {
+    color: #6c63ff;
+}
+
+.btn-cancel-habit {
+    color: #dc3545;
+    background: #ffaaaa;
+}
+
+.btn-cancel-habit:hover {
+    color: white;
+    background: rgb(235, 14, 14);
+    transform: translateY(-2px);
+}
+.btn-delete-habit {
+    color: #dc3545;
+    background: #ffaaaa;
+}
+
+.btn-delete-habit:hover {
+    color: white;
+    background: rgb(235, 14, 14);
+    transform: translateY(-2px);
+}
+
+/* ======================================================
+   MODAL & FORM ENHANCEMENTS (WHITE & BLUE THEME)
+====================================================== */
+
+.glass-modal {
+    background: var(--fittrack-white);
+    border-radius: 20px;
+    border: 1px solid var(--fittrack-border);
+    box-shadow: 0 1rem 3rem rgba(29, 94, 209, 0.12);
+    color: var(--fittrack-ink);
+    font-family: "Outfit", sans-serif;
+    overflow: hidden;
+}
+
+.glass-modal .modal-header {
+    border-bottom: 1px solid var(--fittrack-border);
+    padding: 1.5rem 2rem;
+    background-color: var(--fittrack-white);
+}
+
+.glass-modal .modal-title {
+    font-family: "Outfit", sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: var(--fittrack-ink);
+    letter-spacing: -0.5px;
+}
+
+.glass-modal .btn-close {
+    opacity: 0.6;
+    transition: all 0.2s ease;
+}
+
+.glass-modal .btn-close:hover {
+    opacity: 1;
+    transform: rotate(90deg);
+}
+
+.glass-modal .modal-body {
+    padding: 2rem;
+    background-color: var(--fittrack-white);
+}
+
+.glass-modal .form-label {
+    font-family: "Outfit", sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--fittrack-ink);
+    margin-bottom: 0.5rem;
+}
+
+/* Input Fields & Selects */
+.glass-input {
+    background: var(--fittrack-light);
+    border: 1.5px solid var(--fittrack-border);
+    color: var(--fittrack-ink);
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    font-family: "Outfit", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: all 0.2s ease-in-out;
+}
+
+.glass-input::placeholder {
+    color: var(--fittrack-muted);
+    opacity: 0.7;
+}
+
+.glass-input:focus {
+    background: var(--fittrack-white);
+    border-color: var(--fittrack-blue);
+    color: var(--fittrack-ink);
+    box-shadow: 0 0 0 4px rgba(29, 94, 209, 0.12);
+}
+
+.glass-modal .form-select.glass-input {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%231d5ed1' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 16px 12px;
+    cursor: pointer;
+}
+
+/* Days Checkbox Grid Container */
+.days-checkboxes {
+    background-color: var(--fittrack-light);
+    border: 1.5px solid var(--fittrack-border);
+    padding: 1.2rem;
+    border-radius: 14px;
+}
+
+.checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(68px, 1fr));
+    gap: 0.5rem;
+    margin-top: 0.35rem;
+}
+
+/* Custom Day Selection Cards */
+.checkbox-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    background: var(--fittrack-white);
+    border: 1.5px solid var(--fittrack-border);
+    padding: 0.6rem 0.4rem;
+    border-radius: 10px;
+    font-family: "Outfit", sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--fittrack-ink);
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    user-select: none;
+}
+
+.checkbox-card:hover {
+    border-color: var(--fittrack-blue);
+    background-color: var(--fittrack-blue-light);
+    color: var(--fittrack-blue);
+}
+
+.checkbox-card input[type="checkbox"] {
+    accent-color: var(--fittrack-blue);
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+}
+
+.checkbox-card:has(input[type="checkbox"]:checked) {
+    background-color: var(--fittrack-blue-light);
+    border-color: var(--fittrack-blue);
+    color: var(--fittrack-blue);
+}
+
+/* Modal Footer & Buttons */
+.glass-modal .modal-footer {
+    border-top: 1px solid var(--fittrack-border);
+    padding: 1.25rem 2rem;
+    background-color: var(--fittrack-light);
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+}
+
+.btn-modal-primary {
+    background-color: var(--fittrack-blue);
+    color: var(--fittrack-white);
+    border: none;
+    padding: 0.7rem 1.6rem;
+    border-radius: 10px;
+    font-family: "Outfit", sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    box-shadow: 0 4px 12px rgba(29, 94, 209, 0.25);
+    transition: all 0.2s ease-in-out;
+    cursor: pointer;
+}
+
+.btn-modal-primary:hover {
+    background-color: var(--fittrack-blue-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(18, 61, 145, 0.3);
+}
+
+.btn-modal-secondary {
+    background: var(--fittrack-white);
+    color: var(--fittrack-muted);
+    border: 1.5px solid var(--fittrack-border);
+    padding: 0.7rem 1.4rem;
+    border-radius: 10px;
+    font-family: "Outfit", sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: all 0.2s ease-in-out;
+    cursor: pointer;
+}
+
+.btn-modal-secondary:hover {
+    background: var(--fittrack-light);
+    color: var(--fittrack-ink);
+    border-color: var(--fittrack-muted);
+}
+
+/* Custom Modal Fallback Display */
+.modal.active {
+    display: flex !important;
+    background: rgba(20, 33, 61, 0.45);
+    backdrop-filter: blur(4px);
+    opacity: 1;
+}
+
+
+/* ==========================================
+   HABIT STATUS TABS
+========================================== */
+
+.habit-tabs {
+    display: flex;
+    gap: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    margin-bottom: 25px;
+}
+
+.habit-tabs .nav-link {
+    border: none;
+    border-radius: 10px 10px 0 0;
+    padding: 12px 20px;
+    color: #777;
+    background: transparent;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.habit-tabs .nav-link:hover {
+    color: #4f46e5;
+    background: rgba(79, 70, 229, 0.08);
+}
+
+.habit-tabs .nav-link.active {
+    color: #4f46e5;
+    background: rgba(79, 70, 229, 0.1);
+    border-bottom: 3px solid #4f46e5;
+}
+
+.habit-tabs .nav-link i {
+    margin-right: 6px;
+}
+
+.tab-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 22px;
+    height: 22px;
+
+    margin-left: 7px;
+
+    padding: 0 6px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    background: #e5e7eb;
+    color: #4b5563;
+}
+
+.habit-tabs .nav-link.active .tab-count {
+    background: #4f46e5;
+    color: white;
+}
+
+
+/* ==========================================
+   TAB CONTENT
+========================================== */
+
+.habit-tab-content {
+    width: 100%;
+}
+
+.habit-tab-content .tab-pane {
+    animation: habitTabFade 0.25s ease;
+}
+
+@keyframes habitTabFade {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==========================================
+   HABIT STATUS
+========================================== */
+
+.habit-status {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 6px 12px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* In Progress */
+
+.habit-status.in-progress {
+    background: rgba(245, 158, 11, 0.12);
+    color: #d97706;
+}
+
+
+/* Completed */
+
+.habit-status.completed {
+    background: rgba(34, 197, 94, 0.12);
+    color: #16a34a;
+}
+
+
+/* Failed */
+
+.habit-status.failed {
+    background: rgba(239, 68, 68, 0.12);
+    color: #dc2626;
+}
+
+.complete-confirm-icon {
+    width: 60px;
+    height: 60px;
+
+    margin: 0 auto;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(34, 197, 94, 0.12);
+    color: #16a34a;
+
+    font-size: 28px;
+}
+
+/* ======================================================
+   RESPONSIVE LAYOUTS
+====================================================== */
+
+@media (max-width: 900px) {
+    .dashboard-hero {
+        padding: 45px 35px;
+    }
+
+    .dashboard-hero .progress-header {
+        width: 100%;
+    }
+
+    .progress-top-row {
+        gap: 1.5rem;
+    }
+
+    .dashboard-hero .progress-header-title {
+        text-align: left;
+    }
+}
+
+@media (max-width: 768px) {
+    .habit-container {
+        padding: 2rem 1rem;
+    }
+
+    .habit-table th, 
+    .habit-table td {
+        padding: 0.85rem 1rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-hero {
+        padding: 35px 20px;
+    }
+
+    .dashboard-hero .greeting-header h1 {
+        font-size: 2.4rem;
+    }
+
+    .dashboard-hero .progress-header {
+        padding: 1.5rem;
+        border-radius: 20px;
+    }
+
+    .dashboard-hero .progress-header-title h2 {
+        font-size: 3rem;
+    }
+
+    .dashboard-hero .hero-progress-circle {
+        width: 110px;
+        height: 110px;
+    }
+
+    .dashboard-hero .hero-progress-circle::before {
+        width: 84px;
+        height: 84px;
+    }
+
+    .btn-add-habit {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .habit-section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+}
