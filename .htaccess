@@ -6,7 +6,7 @@ RewriteRule ^dashboard/?$ dashboard.php [L,QSA]
 
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^exercise/?$ dashboard.php [L,QSA]
+RewriteRule ^exercise/?$ exercise.php [L,QSA]
 
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d

@@ -13,15 +13,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (!valid_csrf_token((string) ($_POST['csrf_token'] ?? ''))) {
         set_flash('danger', 'The form session expired. Please refresh and try again.');
-        set_open_modal(match ($action) {
-            'register' => 'registerModal',
-            'forgot_password' => 'forgotPasswordModal',
-            default => 'loginModal',
-        });
+        if ($action !== 'cookie_consent') {
+            set_open_modal(match ($action) {
+                'register' => 'registerModal',
+                'forgot_password' => 'forgotPasswordModal',
+                default => 'loginModal',
+            });
+        }
         redirect('index.php');
     }
 
-    if ($action === 'register') {
+    if ($action === 'cookie_consent') {
+        if (!$controller->saveCookieConsent((string) ($_POST['consent'] ?? ''))) {
+            set_flash('danger', 'Please choose Accept Cookies or Reject Cookies.');
+        }
+    } elseif ($action === 'register') {
         $errors = $controller->register($_POST);
         if ($errors !== []) {
             set_old_input($_POST);
@@ -65,6 +71,12 @@ $flash = pull_flash();
 $openModal = pull_open_modal();
 $oldInput = pull_old_input();
 $validationErrors = pull_validation_errors();
+$cookieConsent = (string) ($_COOKIE['cookie_consent'] ?? '');
+$showCookieBanner = !in_array($cookieConsent, ['accepted', 'rejected'], true);
+$rememberedEmail = $cookieConsent === 'accepted'
+    && filter_var($_COOKIE['remembered_email'] ?? '', FILTER_VALIDATE_EMAIL)
+        ? (string) $_COOKIE['remembered_email']
+        : '';
 
 require_once __DIR__ . '/app/views/layouts/header.php';
 require_once __DIR__ . '/app/views/home.php';

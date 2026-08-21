@@ -1,5 +1,11 @@
 <?php
-
+/** @var array<string, mixed> $profileUser */
+/** @var array<string, string> $errors */
+/** @var array<string, mixed> $formData */
+/** @var array{type: string, message: string}|null $flash */
+/** @var bool $editModalOpen */
+/** @var array<string, string> $changePasswordErrors */
+/** @var bool $changePasswordModalOpen */
 $escape = static fn (mixed $value): string => htmlspecialchars(
     (string) $value,
     ENT_QUOTES,

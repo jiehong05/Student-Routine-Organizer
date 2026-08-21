@@ -1,5 +1,12 @@
 <?php
-
+/** @var AdminController $adminController */
+/** @var string $action */
+/** @var array<string, mixed>|null $selectedUser */
+/** @var array<string, mixed> $formData */
+/** @var array<string, string> $errors */
+/** @var array{type: string, message: string}|null $flash */
+/** @var array<string, int> $statistics */
+/** @var array<int, array<string, mixed>> $users */
 $escape = static fn (mixed $value): string => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 $fullName = static fn (array $user): string => trim($user['first_name'] . ' ' . $user['last_name']);
 ?>

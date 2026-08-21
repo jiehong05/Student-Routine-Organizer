@@ -1,8 +1,9 @@
 <?php
-
+$openModal = $openModal ?? null;
 $flashMessage = $flash['message'] ?? '';
 $flashType = $flash['type'] ?? 'danger';
-$loginEmail = $oldInput['email'] ?? '';
+$loginEmail = $oldInput['email'] ?? $rememberedEmail ?? '';
+$rememberEmailChecked = ($rememberedEmail ?? '') !== '';
 $registerFirstName = $oldInput['first_name'] ?? '';
 $registerLastName = $oldInput['last_name'] ?? '';
 $registerEmail = $oldInput['email'] ?? '';
@@ -23,7 +24,7 @@ $registerTargetWeight = $oldInput['target_weight'] ?? '';
         </div>
     <?php endif; ?>
 
-    <section class="hero-section" id="about">
+    <section class="hero-section">
         <div class="container">
             <div class="row align-items-center g-5">
                 <div class="col-lg-7">
@@ -33,19 +34,60 @@ $registerTargetWeight = $oldInput['target_weight'] ?? '';
                     <a class="btn btn-light btn-lg hero-cta" href="#features">Explore Modules <i class="bi bi-arrow-up-right ms-2" aria-hidden="true"></i></a>
                 </div>
                 <div class="col-lg-5">
-                    <div class="hero-card" aria-label="Student routine preview">
-                        <div class="d-flex justify-content-between align-items-center mb-4">
-                            <span class="text-uppercase small fw-semibold opacity-75">Weekly overview</span>
-                            <span class="hero-card-icon"><i class="bi bi-bar-chart-line" aria-hidden="true"></i></span>
+                <div class="hero-card" aria-label="Student Routine Organizer system preview">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <span class="text-uppercase small fw-semibold opacity-75">
+                            System preview
+                        </span>
+
+                        <span class="hero-card-icon">
+                            <i class="bi bi-grid" aria-hidden="true"></i>
+                        </span>
+                    </div>
+
+                    <div class="hero-stat mb-4">
+                        4
+                        <span>available modules</span>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="mini-stat">
+                                <strong><i class="bi bi-person-check" aria-hidden="true"></i></strong>
+                                <span>One shared account</span>
+                            </div>
                         </div>
-                        <div class="hero-stat">4 <span>modules connected</span></div>
-                        <div class="progress hero-progress mb-4" role="progressbar" aria-label="Weekly routine progress" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100">
-                            <div class="progress-bar" style="width: 68%"></div>
+
+                        <div class="col-6">
+                            <div class="mini-stat">
+                                <strong><i class="bi bi-shield-lock" aria-hidden="true"></i></strong>
+                                <span>Private records</span>
+                            </div>
                         </div>
-                        <div class="row g-3">
-                            <div class="col-6"><div class="mini-stat"><strong>7</strong><span>Routine records</span></div></div>
-                            <div class="col-6"><div class="mini-stat"><strong>5</strong><span>Days active</span></div></div>
-                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+        
+    </section>
+
+    <section class="py-5 bg-white" id="about" aria-labelledby="aboutTitle">
+        <div class="container py-4">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-7">
+                    <p class="section-kicker mb-2">About the system</p>
+                    <h2 class="display-6 fw-bold mb-3" id="aboutTitle">One account for your complete student routine</h2>
+                    <p class="text-secondary">Student Routine Organizer helps students manage important daily activities in one place.</p>
+                    <p class="text-secondary mb-0">Students can privately record exercises, diary reflections, financial transactions and habits using one shared account.</p>
+                </div>
+                <div class="col-lg-5">
+                    <div class="feature-card">
+                        <ul class="list-unstyled mb-0">
+                            <li class="d-flex gap-3 mb-3"><i class="bi bi-person-check text-primary" aria-hidden="true"></i><span>One shared student account</span></li>
+                            <li class="d-flex gap-3 mb-3"><i class="bi bi-shield-check text-primary" aria-hidden="true"></i><span>Private, user-owned records</span></li>
+                            <li class="d-flex gap-3"><i class="bi bi-grid text-primary" aria-hidden="true"></i><span>Four connected routine modules</span></li>
+                        </ul>
                     </div>
                 </div>
             </div>
@@ -94,6 +136,21 @@ $registerTargetWeight = $oldInput['target_weight'] ?? '';
     </section>
 </main>
 
+<?php if ($showCookieBanner ?? false): ?>
+    <aside class="cookie-consent-banner" role="dialog" aria-labelledby="cookieConsentTitle" aria-describedby="cookieConsentText">
+        <div>
+            <h2 class="h5 fw-bold mb-1" id="cookieConsentTitle">Cookie preferences</h2>
+            <p class="text-secondary mb-0" id="cookieConsentText">We use cookies to keep you signed in and optionally remember your email and Diary sort preference.</p>
+        </div>
+        <form class="d-flex flex-wrap gap-2" action="index.php" method="post">
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8') ?>">
+            <input type="hidden" name="action" value="cookie_consent">
+            <button class="btn btn-primary" type="submit" name="consent" value="accepted">Accept Cookies</button>
+            <button class="btn btn-outline-secondary" type="submit" name="consent" value="rejected">Reject Cookies</button>
+        </form>
+    </aside>
+<?php endif; ?>
+
 <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content login-modal-content">
@@ -112,8 +169,8 @@ $registerTargetWeight = $oldInput['target_weight'] ?? '';
                     </div>
                 <?php endif; ?>
 
-            <form id="loginForm" action="index.php" method="post" novalidate>
-                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8') ?>">
+                <form id="loginForm" action="index.php" method="post" novalidate>
+                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8') ?>">
                     <input type="hidden" name="action" value="login">
                     <div class="mb-3">
                         <label class="form-label" for="loginEmail">Email address</label>
@@ -136,7 +193,7 @@ $registerTargetWeight = $oldInput['target_weight'] ?? '';
 
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
                         <div class="form-check">
-                            <input class="form-check-input" type="checkbox" id="rememberMe" name="rememberMe">
+                            <input class="form-check-input" type="checkbox" id="rememberMe" name="rememberMe" <?= $rememberEmailChecked ? 'checked' : '' ?>>
                             <label class="form-check-label" for="rememberMe">Remember me</label>
                         </div>
                         <a class="login-placeholder-link small" href="#forgotPasswordModal" data-modal-switch-target="#forgotPasswordModal">Forgot Password?</a>
@@ -169,8 +226,8 @@ $registerTargetWeight = $oldInput['target_weight'] ?? '';
                     </div>
                 <?php endif; ?>
 
-            <form id="forgotPasswordForm" action="index.php" method="post" novalidate>
-                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8') ?>">
+                <form id="forgotPasswordForm" action="index.php" method="post" novalidate>
+                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8') ?>">
                     <input type="hidden" name="action" value="forgot_password">
                     <div class="mb-3">
                         <label class="form-label" for="forgotPasswordEmail">Email address</label>
@@ -229,8 +286,8 @@ $registerTargetWeight = $oldInput['target_weight'] ?? '';
                     </div>
                 <?php endif; ?>
 
-            <form id="registerForm" action="index.php" method="post" novalidate>
-                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8') ?>">
+                <form id="registerForm" action="index.php" method="post" novalidate>
+                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8') ?>">
                     <input type="hidden" name="action" value="register">
                     <div class="row g-3">
                         <div class="col-md-6">
@@ -255,8 +312,8 @@ $registerTargetWeight = $oldInput['target_weight'] ?? '';
                             <label class="form-label" for="registerEmail">Email address</label>
                             <div class="input-group login-input-group">
                                 <span class="input-group-text" aria-hidden="true"><i class="bi bi-envelope"></i></span>
-                            <input class="form-control <?= isset($validationErrors['email']) && $openModal === 'registerModal' ? 'is-invalid' : '' ?>" type="email" id="registerEmail" name="email" value="<?= htmlspecialchars($registerEmail, ENT_QUOTES, 'UTF-8') ?>" placeholder="you@example.com" autocomplete="email" required>
-                            <div class="invalid-feedback"><?= htmlspecialchars($validationErrors['email'] ?? 'Please enter your email address.', ENT_QUOTES, 'UTF-8') ?></div>
+                                <input class="form-control <?= isset($validationErrors['email']) && $openModal === 'registerModal' ? 'is-invalid' : '' ?>" type="email" id="registerEmail" name="email" value="<?= htmlspecialchars($registerEmail, ENT_QUOTES, 'UTF-8') ?>" placeholder="you@example.com" autocomplete="email" required>
+                                <div class="invalid-feedback"><?= htmlspecialchars($validationErrors['email'] ?? 'Please enter your email address.', ENT_QUOTES, 'UTF-8') ?></div>
                             </div>
                         </div>
 

@@ -78,8 +78,32 @@ final class AuthController
         $_SESSION['role'] = $user['role'];
         $_SESSION['full_name'] = trim($user['first_name'] . ' ' . $user['last_name']);
 
+        $rememberEmail = isset($input['rememberMe'])
+            && ($_COOKIE['cookie_consent'] ?? '') === 'accepted';
+        $this->writeCookie(
+            'remembered_email',
+            $rememberEmail ? $email : '',
+            $rememberEmail ? time() + (30 * 24 * 60 * 60) : time() - 3600
+        );
+
         clear_open_modal();
         redirect($intendedUrl ?? 'dashboard.php');
+    }
+
+    public function saveCookieConsent(string $choice): bool
+    {
+        if (!in_array($choice, ['accepted', 'rejected'], true)) {
+            return false;
+        }
+
+        $this->writeCookie('cookie_consent', $choice, time() + (30 * 24 * 60 * 60));
+
+        if ($choice === 'rejected') {
+            $this->writeCookie('remembered_email', '', time() - 3600);
+            $this->writeCookie('diary_sort', '', time() - 3600);
+        }
+
+        return true;
     }
 
     public function forgotPassword(array $input): array
@@ -207,5 +231,16 @@ final class AuthController
 
         return $parsedDate !== false
             && $parsedDate->format('Y-m-d') === $date;
+    }
+
+    private function writeCookie(string $name, string $value, int $expires): void
+    {
+        setcookie($name, $value, [
+            'expires' => $expires,
+            'path' => '/',
+            'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+            'httponly' => true,
+            'samesite' => 'Lax',
+        ]);
     }
 }

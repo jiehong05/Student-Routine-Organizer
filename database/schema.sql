@@ -91,8 +91,10 @@ CREATE TABLE IF NOT EXISTS diary_entries (
     mood ENUM('Happy', 'Calm', 'Neutral', 'Sad', 'Stressed')
         NOT NULL DEFAULT 'Neutral',
     entry_date DATE NOT NULL,
-    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    attachment VARCHAR(255) NULL,
+    is_private TINYINT(1) NOT NULL DEFAULT 0,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
         ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (id),
     KEY idx_diary_user_date (user_id, entry_date),
@@ -101,6 +103,15 @@ CREATE TABLE IF NOT EXISTS diary_entries (
         FOREIGN KEY (user_id) REFERENCES users (id)
         ON DELETE CASCADE
         ON UPDATE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS error_logs (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    error_code VARCHAR(50) NOT NULL,
+    error_message TEXT NOT NULL,
+    error_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    KEY idx_error_logs_time (error_time)
 ) ENGINE=InnoDB;
 
 CREATE TABLE IF NOT EXISTS transactions (

@@ -19,45 +19,96 @@ final class Diary
         string $moodFilter,
         string $sortOrder
     ): array {
-        $allowedSortOrders = [
-            'newest' => 'entry_date DESC, created_at DESC',
-            'oldest' => 'entry_date ASC, created_at ASC',
-            'updated' => 'updated_at DESC, entry_date DESC',
-        ];
-
-        $orderBy = $allowedSortOrders[$sortOrder] ?? $allowedSortOrders['newest'];
-        $conditions = ['user_id = :user_id'];
-        $parameters = ['user_id' => $userId];
-
-        if ($moodFilter !== '') {
-            $conditions[] = 'mood = :mood';
-            $parameters['mood'] = $moodFilter;
-        }
-
-        if ($searchTerm !== '') {
-            $conditions[] = '(title LIKE :search_title OR content LIKE :search_content)';
-            $parameters['search_title'] = '%' . $searchTerm . '%';
-            $parameters['search_content'] = '%' . $searchTerm . '%';
-        }
-
+        [$where, $parameters] = $this->filters($userId, $searchTerm, $moodFilter);
         $statement = $this->database->prepare(
-            'SELECT id, title, content, mood, entry_date, created_at, updated_at
+            'SELECT id, title, content, mood, entry_date, attachment,
+                    is_private, created_at, updated_at
              FROM diary_entries
-             WHERE ' . implode(' AND ', $conditions) . '
-             ORDER BY ' . $orderBy
+             WHERE ' . $where . '
+             ORDER BY ' . $this->orderBy($sortOrder)
         );
         $statement->execute($parameters);
 
         return $statement->fetchAll();
     }
 
+    public function findPage(
+        int $userId,
+        string $searchTerm,
+        string $moodFilter,
+        string $sortOrder,
+        int $limit,
+        int $offset
+    ): array {
+        [$where, $parameters] = $this->filters($userId, $searchTerm, $moodFilter);
+        $countStatement = $this->database->prepare(
+            'SELECT COUNT(*) FROM diary_entries WHERE ' . $where
+        );
+        $countStatement->execute($parameters);
+        $total = (int) $countStatement->fetchColumn();
+
+        $statement = $this->database->prepare(
+            'SELECT id, title, content, mood, entry_date, attachment,
+                    is_private, created_at, updated_at
+             FROM diary_entries
+             WHERE ' . $where . '
+             ORDER BY ' . $this->orderBy($sortOrder) . '
+             LIMIT :limit OFFSET :offset'
+        );
+
+        foreach ($parameters as $name => $value) {
+            $statement->bindValue(':' . $name, $value);
+        }
+
+        $statement->bindValue(':limit', $limit, PDO::PARAM_INT);
+        $statement->bindValue(':offset', $offset, PDO::PARAM_INT);
+        $statement->execute();
+
+        return [
+            'entries' => $statement->fetchAll(),
+            'total' => $total,
+        ];
+    }
+
+    public function summary(int $userId): array
+    {
+        $totalStatement = $this->database->prepare(
+            'SELECT COUNT(*) FROM diary_entries WHERE user_id = :user_id'
+        );
+        $totalStatement->execute(['user_id' => $userId]);
+
+        $moodStatement = $this->database->prepare(
+            'SELECT mood, COUNT(*) AS mood_count
+             FROM diary_entries
+             WHERE user_id = :user_id
+             GROUP BY mood'
+        );
+        $moodStatement->execute(['user_id' => $userId]);
+
+        $latestStatement = $this->database->prepare(
+            'SELECT id, title, content, mood, entry_date, attachment,
+                    is_private, created_at, updated_at
+             FROM diary_entries
+             WHERE user_id = :user_id
+             ORDER BY entry_date DESC, created_at DESC
+             LIMIT 1'
+        );
+        $latestStatement->execute(['user_id' => $userId]);
+
+        return [
+            'total' => (int) $totalStatement->fetchColumn(),
+            'moods' => $moodStatement->fetchAll(),
+            'latest' => $latestStatement->fetch() ?: null,
+        ];
+    }
+
     public function findOwnedById(int $entryId, int $userId): ?array
     {
         $statement = $this->database->prepare(
-            'SELECT id, title, content, mood, entry_date, created_at, updated_at
+            'SELECT id, title, content, mood, entry_date, attachment,
+                    is_private, created_at, updated_at
              FROM diary_entries
-             WHERE id = :entry_id
-               AND user_id = :user_id
+             WHERE id = :entry_id AND user_id = :user_id
              LIMIT 1'
         );
         $statement->execute([
@@ -72,8 +123,10 @@ final class Diary
     public function create(int $userId, array $entry): int
     {
         $statement = $this->database->prepare(
-            'INSERT INTO diary_entries (user_id, title, content, mood, entry_date)
-             VALUES (:user_id, :title, :content, :mood, :entry_date)'
+            'INSERT INTO diary_entries
+                (user_id, title, content, mood, entry_date, attachment, is_private)
+             VALUES
+                (:user_id, :title, :content, :mood, :entry_date, :attachment, :is_private)'
         );
         $statement->execute([
             'user_id' => $userId,
@@ -81,6 +134,8 @@ final class Diary
             'content' => $entry['content'],
             'mood' => $entry['mood'],
             'entry_date' => $entry['entry_date'],
+            'attachment' => $entry['attachment'] ?? null,
+            'is_private' => (int) ($entry['is_private'] ?? 0),
         ]);
 
         return (int) $this->database->lastInsertId();
@@ -93,15 +148,18 @@ final class Diary
              SET title = :title,
                  content = :content,
                  mood = :mood,
-                 entry_date = :entry_date
-             WHERE id = :entry_id
-               AND user_id = :user_id'
+                 entry_date = :entry_date,
+                 attachment = :attachment,
+                 is_private = :is_private
+             WHERE id = :entry_id AND user_id = :user_id'
         );
         $statement->execute([
             'title' => $entry['title'],
             'content' => $entry['content'],
             'mood' => $entry['mood'],
             'entry_date' => $entry['entry_date'],
+            'attachment' => $entry['attachment'] ?? null,
+            'is_private' => (int) ($entry['is_private'] ?? 0),
             'entry_id' => $entryId,
             'user_id' => $userId,
         ]);
@@ -111,8 +169,7 @@ final class Diary
     {
         $statement = $this->database->prepare(
             'DELETE FROM diary_entries
-             WHERE id = :entry_id
-               AND user_id = :user_id'
+             WHERE id = :entry_id AND user_id = :user_id'
         );
         $statement->execute([
             'entry_id' => $entryId,
@@ -120,5 +177,50 @@ final class Diary
         ]);
 
         return $statement->rowCount() === 1;
+    }
+
+    public function logError(string $code, string $message): void
+    {
+        error_log($code . ': ' . $message);
+
+        try {
+            $statement = $this->database->prepare(
+                'INSERT INTO error_logs (error_code, error_message, error_time)
+                 VALUES (:error_code, :error_message, NOW())'
+            );
+            $statement->execute([
+                'error_code' => substr($code, 0, 50),
+                'error_message' => substr($message, 0, 65000),
+            ]);
+        } catch (Throwable $loggingError) {
+            error_log('Error log insert failed: ' . $loggingError->getMessage());
+        }
+    }
+
+    private function filters(int $userId, string $searchTerm, string $moodFilter): array
+    {
+        $conditions = ['user_id = :user_id'];
+        $parameters = ['user_id' => $userId];
+
+        if ($searchTerm !== '') {
+            $conditions[] = 'title LIKE :search';
+            $parameters['search'] = '%' . $searchTerm . '%';
+        }
+
+        if ($moodFilter !== '') {
+            $conditions[] = 'mood = :mood';
+            $parameters['mood'] = $moodFilter;
+        }
+
+        return [implode(' AND ', $conditions), $parameters];
+    }
+
+    private function orderBy(string $sortOrder): string
+    {
+        return match ($sortOrder) {
+            'oldest' => 'entry_date ASC, created_at ASC',
+            'updated' => 'updated_at DESC, entry_date DESC',
+            default => 'entry_date DESC, created_at DESC',
+        };
     }
 }

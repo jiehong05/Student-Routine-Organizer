@@ -252,6 +252,18 @@ document.addEventListener('DOMContentLoaded', () => {
     initializeWeeklyProgressChart();
     window.addEventListener('load', initializeWeeklyProgressChart, { once: true });
 
+    document.querySelectorAll('[data-diary-attachment]').forEach((input) => {
+        input.addEventListener('change', () => {
+            const file = input.files[0];
+            const extension = file?.name.split('.').pop().toLowerCase();
+
+            if (file && !['jpg', 'jpeg', 'png', 'pdf'].includes(extension)) {
+                window.alert('Unsupported file. Please upload only JPG, JPEG, PNG or PDF.');
+                input.value = '';
+            }
+        });
+    });
+
     const deleteUserModal = document.querySelector('#deleteUserModal');
     deleteUserModal?.addEventListener('show.bs.modal', (event) => {
         const trigger = event.relatedTarget;

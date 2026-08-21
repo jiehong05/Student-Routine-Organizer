@@ -20,12 +20,12 @@ $brandUrl = $authenticated ? 'dashboard.php' : 'index.php';
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link href="public/css/style.css?v=hero-unified-1" rel="stylesheet">
+    <link href="public/css/style.css?v=diary-pastel-2" rel="stylesheet">
     <?php foreach (($additionalStyles ?? []) as $stylesheet): ?>
         <link href="<?= htmlspecialchars($stylesheet, ENT_QUOTES, 'UTF-8') ?>" rel="stylesheet">
     <?php endforeach; ?>
 </head>
-<body class="<?= htmlspecialchars($pageClass, ENT_QUOTES, 'UTF-8') ?>" data-open-modal="<?= htmlspecialchars($openModal ?? '', ENT_QUOTES, 'UTF-8') ?>">
+<body class="<?= htmlspecialchars($pageClass, ENT_QUOTES, 'UTF-8') ?>" data-open-modal="<?= htmlspecialchars($openModal ?? '', ENT_QUOTES, 'UTF-8') ?>" data-cookie-consent="<?= htmlspecialchars($_COOKIE['cookie_consent'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
     <header class="site-header" id="home">
         <nav class="navbar navbar-expand-xl navbar-light bg-white py-3 sticky-top" aria-label="Main navigation">
             <div class="container">
@@ -43,7 +43,7 @@ $brandUrl = $authenticated ? 'dashboard.php' : 'index.php';
                         <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
                             <li class="nav-item"><a class="nav-link" href="index.php" data-dashboard-link>Home</a></li>
                             <li class="nav-item"><a class="nav-link <?= ($activePage ?? '') === 'dashboard' ? 'active' : '' ?>" <?= ($activePage ?? '') === 'dashboard' ? 'aria-current="page"' : '' ?> href="dashboard.php" data-dashboard-link>Dashboard</a></li>
-                            <li class="nav-item"><a class="nav-link" href="dashboard.php#exercise" data-dashboard-link>Exercise</a></li>
+                            <li class="nav-item"><a class="nav-link <?= ($activePage ?? '') === 'exercise' ? 'active' : '' ?>" <?= ($activePage ?? '') === 'exercise' ? 'aria-current="page"' : '' ?> href="exercise.php" data-dashboard-link>Exercise</a></li>
                             <li class="nav-item"><a class="nav-link <?= ($activePage ?? '') === 'diary' ? 'active' : '' ?>" <?= ($activePage ?? '') === 'diary' ? 'aria-current="page"' : '' ?> href="diary.php" data-dashboard-link>Diary</a></li>
                             <li class="nav-item"><a class="nav-link <?= ($activePage ?? '') === 'money_tracker' ? 'active' : '' ?>" <?= ($activePage ?? '') === 'money_tracker' ? 'aria-current="page"' : '' ?> href="Money_Tracker.php" data-dashboard-link>Money Manager</a></li>
                             <li class="nav-item"><a class="nav-link <?= ($activePage ?? '') === 'habit' ? 'active' : '' ?>" <?= ($activePage ?? '') === 'habit' ? 'aria-current="page"' : '' ?> href="habit.php" data-dashboard-link>Habit</a></li>

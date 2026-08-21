@@ -1,5 +1,7 @@
 <?php
-
+/** @var array{type?: string, message?: string}|null $flash */
+/** @var array<int, array<string, mixed>> $myActivities */
+/** @var array<int, array<string, mixed>> $communityActivities */
 $formatExerciseDate = static function (string $date): string {
     return date('d M Y', strtotime($date));
 };
