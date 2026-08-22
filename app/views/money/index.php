@@ -34,7 +34,6 @@ $formatMoney = static function (float $value): string {
         ) ?>
     </div>
 <?php endif; ?>
-?>
 
     <div class="page-shell">
         <div class="money-page-title">
