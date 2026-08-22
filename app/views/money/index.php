@@ -13,12 +13,27 @@
 /** @var array $monthExpenses */
 /** @var array $categoryLabels */
 /** @var array $categoryTotals */
+/** @var array $filters */
+/** @var string $sort */
+/** @var string $filterError */
+/** @var int $currentPage */
+/** @var int $totalPages */
+/** @var int $totalRecords */
 
 $formatMoney = static function (float $value): string {
     return '$' . number_format($value, 2);
 };
 
 ?>
+<?php if ($filterError !== ''): ?>
+    <div class="alert alert-danger" role="alert">
+        <?= htmlspecialchars(
+            $filterError,
+            ENT_QUOTES,
+            'UTF-8'
+        ) ?>
+    </div>
+<?php endif; ?>
 ?>
 
     <div class="page-shell">
@@ -100,17 +115,144 @@ $formatMoney = static function (float $value): string {
 
         <section class="panel transactions-panel">
             <div class="transactions-toolbar">
-                <h3>Recent Transactions</h3>
-                <div class="toolbar-actions">
-                    <select id="typeFilter" class="control">
-                        <option value="all">All types</option>
-                        <option value="income">Income</option>
-                        <option value="expense">Expense</option>
-                    </select>
-                    <input id="searchInput" class="control search" type="search" placeholder="Search">
-                    <button class="primary-btn" id="openAddModal">＋ Add Transaction</button>
-                </div>
-            </div>
+    <div>
+        <h3>Transactions</h3>
+
+        <p class="transaction-count">
+            <?= number_format($totalRecords) ?>
+            transaction<?= $totalRecords === 1 ? '' : 's' ?> found
+        </p>
+    </div>
+
+    <button
+        class="primary-btn"
+        id="openAddModal"
+        type="button"
+    >
+        ＋ Add Transaction
+    </button>
+</div>
+
+<form
+    action="Money_Tracker.php"
+    method="GET"
+    class="transaction-filters"
+>
+    <label>
+        Search
+        <input
+            class="control"
+            type="search"
+            name="search"
+            placeholder="Description, category or account"
+            value="<?= htmlspecialchars(
+                $filters['search'],
+                ENT_QUOTES,
+                'UTF-8'
+            ) ?>"
+        >
+    </label>
+
+    <label>
+        Type
+        <select name="type" class="control">
+            <option
+                value="all"
+                <?= $filters['type'] === 'all' ? 'selected' : '' ?>
+            >
+                All types
+            </option>
+
+            <option
+                value="income"
+                <?= $filters['type'] === 'income' ? 'selected' : '' ?>
+            >
+                Income
+            </option>
+
+            <option
+                value="expense"
+                <?= $filters['type'] === 'expense' ? 'selected' : '' ?>
+            >
+                Expense
+            </option>
+        </select>
+    </label>
+
+    <label>
+        Start date
+        <input
+            class="control"
+            type="date"
+            name="start_date"
+            value="<?= htmlspecialchars(
+                $filters['start_date'],
+                ENT_QUOTES,
+                'UTF-8'
+            ) ?>"
+        >
+    </label>
+
+    <label>
+        End date
+        <input
+            class="control"
+            type="date"
+            name="end_date"
+            value="<?= htmlspecialchars(
+                $filters['end_date'],
+                ENT_QUOTES,
+                'UTF-8'
+            ) ?>"
+        >
+    </label>
+
+    <label>
+        Sort by
+        <select name="sort" class="control">
+            <option
+                value="date_desc"
+                <?= $sort === 'date_desc' ? 'selected' : '' ?>
+            >
+                Newest first
+            </option>
+
+            <option
+                value="date_asc"
+                <?= $sort === 'date_asc' ? 'selected' : '' ?>
+            >
+                Oldest first
+            </option>
+
+            <option
+                value="amount_desc"
+                <?= $sort === 'amount_desc' ? 'selected' : '' ?>
+            >
+                Highest amount
+            </option>
+
+            <option
+                value="amount_asc"
+                <?= $sort === 'amount_asc' ? 'selected' : '' ?>
+            >
+                Lowest amount
+            </option>
+        </select>
+    </label>
+
+    <div class="filter-buttons">
+        <button class="primary-btn" type="submit">
+            Apply
+        </button>
+
+        <a
+            class="secondary-btn reset-filter"
+            href="Money_Tracker.php"
+        >
+            Reset
+        </a>
+    </div>
+</form>
 
             <div class="table-scroll">
                 <table id="transactionTable">
@@ -125,6 +267,17 @@ $formatMoney = static function (float $value): string {
                         </tr>
                     </thead>
                     <tbody>
+                        <?php if ($transactions === []): ?>
+    <tr>
+        <td colspan="6" class="empty-table-row">
+            <strong>No transactions found.</strong>
+
+            <span>
+                Try changing the filters or add a new transaction.
+            </span>
+        </td>
+    </tr>
+<?php endif; ?>
                         <?php foreach ($transactions as $t): ?>
                             <tr data-type="<?= htmlspecialchars($t['type']) ?>">
                                 <td><?= date('M d, Y', strtotime($t['transaction_date'])) ?></td>
@@ -153,7 +306,83 @@ $formatMoney = static function (float $value): string {
                         <?php endforeach; ?>
                     </tbody>
                 </table>
-                <div id="emptyState" class="empty-state">No transactions found.</div>
+                <?php if ($totalPages > 1): ?>
+    <?php
+    $paginationParameters = [
+        'search' => $filters['search'],
+        'type' => $filters['type'],
+        'start_date' => $filters['start_date'],
+        'end_date' => $filters['end_date'],
+        'sort' => $sort,
+    ];
+
+    $pageUrl = static function (int $page) use (
+        $paginationParameters
+    ): string {
+        return 'Money_Tracker.php?' . http_build_query([
+            ...$paginationParameters,
+            'page' => $page,
+        ]);
+    };
+    ?>
+
+    <nav
+        class="pagination"
+        aria-label="Transaction pages"
+    >
+        <?php if ($currentPage > 1): ?>
+            <a
+                class="page-link"
+                href="<?= htmlspecialchars(
+                    $pageUrl($currentPage - 1),
+                    ENT_QUOTES,
+                    'UTF-8'
+                ) ?>"
+            >
+                Previous
+            </a>
+        <?php else: ?>
+            <span class="page-link disabled">
+                Previous
+            </span>
+        <?php endif; ?>
+
+        <?php for ($page = 1; $page <= $totalPages; $page++): ?>
+            <a
+                class="page-link <?= $page === $currentPage
+                    ? 'active'
+                    : '' ?>"
+                href="<?= htmlspecialchars(
+                    $pageUrl($page),
+                    ENT_QUOTES,
+                    'UTF-8'
+                ) ?>"
+                <?= $page === $currentPage
+                    ? 'aria-current="page"'
+                    : '' ?>
+            >
+                <?= $page ?>
+            </a>
+        <?php endfor; ?>
+
+        <?php if ($currentPage < $totalPages): ?>
+            <a
+                class="page-link"
+                href="<?= htmlspecialchars(
+                    $pageUrl($currentPage + 1),
+                    ENT_QUOTES,
+                    'UTF-8'
+                ) ?>"
+            >
+                Next
+            </a>
+        <?php else: ?>
+            <span class="page-link disabled">
+                Next
+            </span>
+        <?php endif; ?>
+    </nav>
+<?php endif; ?>
             </div>
         </section>
     </div>

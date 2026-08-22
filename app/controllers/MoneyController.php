@@ -21,6 +21,75 @@ final class MoneyController
         require_authentication();
 
         $userId = (int) current_user()['id'];
+        $search = trim((string) ($_GET['search'] ?? ''));
+
+if (strlen($search) > 120) {
+    $search = substr($search, 0, 120);
+}
+
+$type = (string) ($_GET['type'] ?? 'all');
+
+if (!in_array($type, ['all', 'income', 'expense'], true)) {
+    $type = 'all';
+}
+
+$startDate = (string) ($_GET['start_date'] ?? '');
+$endDate = (string) ($_GET['end_date'] ?? '');
+
+if (!$this->isValidOptionalDate($startDate)) {
+    $startDate = '';
+}
+
+if (!$this->isValidOptionalDate($endDate)) {
+    $endDate = '';
+}
+
+$filterError = '';
+
+if (
+    $startDate !== ''
+    && $endDate !== ''
+    && $startDate > $endDate
+) {
+    $filterError = 'The start date cannot be later than the end date.';
+    $startDate = '';
+    $endDate = '';
+}
+
+$sortOptions = [
+    'date_desc' => 'transaction_date DESC, id DESC',
+    'date_asc' => 'transaction_date ASC, id ASC',
+    'amount_desc' => 'amount DESC, id DESC',
+    'amount_asc' => 'amount ASC, id ASC',
+];
+
+$sort = (string) ($_GET['sort'] ?? 'date_desc');
+
+if (!isset($sortOptions[$sort])) {
+    $sort = 'date_desc';
+}
+
+$pageInput = filter_var(
+    $_GET['page'] ?? 1,
+    FILTER_VALIDATE_INT
+);
+
+$currentPage = (
+    $pageInput !== false
+    && $pageInput !== null
+    && $pageInput > 0
+) ? $pageInput : 1;
+
+$recordsPerPage = 10;
+$totalRecords = 0;
+$totalPages = 1;
+
+$filters = [
+    'search' => $search,
+    'type' => $type,
+    'start_date' => $startDate,
+    'end_date' => $endDate,
+];
         $pageTitle = 'Money Manager';
         $activePage = 'money_tracker';
         $pageClass = 'money-page';
@@ -107,8 +176,25 @@ final class MoneyController
                 array_column($categoryRows, 'total')
             );
 
-            $transactions = $this->transactionModel
-                ->findAllByUser($userId);
+            $totalRecords = $this->transactionModel
+    ->countByUser($userId, $filters);
+
+$totalPages = max(
+    1,
+    (int) ceil($totalRecords / $recordsPerPage)
+);
+
+$currentPage = min($currentPage, $totalPages);
+
+$offset = ($currentPage - 1) * $recordsPerPage;
+
+$transactions = $this->transactionModel->findByUser(
+    $userId,
+    $filters,
+    $sortOptions[$sort],
+    $recordsPerPage,
+    $offset
+);
         } catch (Throwable $exception) {
             error_log(
                 'Load Money Tracker failed: '
@@ -346,4 +432,19 @@ final class MoneyController
 
         return (($current - $previous) / abs($previous)) * 100;
     }
+
+    private function isValidOptionalDate(string $date): bool
+{
+    if ($date === '') {
+        return true;
+    }
+
+    $parsedDate = DateTimeImmutable::createFromFormat(
+        '!Y-m-d',
+        $date
+    );
+
+    return $parsedDate !== false
+        && $parsedDate->format('Y-m-d') === $date;
+}
 }

@@ -13,20 +13,137 @@ final class Transaction
         $this->database = $database ?? Database::connection();
     }
 
-    public function findAllByUser(int $userId): array
-    {
-        $statement = $this->database->prepare(
-            'SELECT id, transaction_date, description, category,
-                    account_name, type, amount
-             FROM transactions
-             WHERE user_id = :user_id
-             ORDER BY transaction_date DESC, id DESC'
-        );
+    public function findByUser(
+    int $userId,
+    array $filters,
+    string $orderBy,
+    int $limit,
+    int $offset
+): array {
+    $conditions = ['user_id = :user_id'];
 
-        $statement->execute(['user_id' => $userId]);
+    $parameters = [
+        'user_id' => $userId,
+    ];
 
-        return $statement->fetchAll();
+    $search = trim((string) ($filters['search'] ?? ''));
+    $type = (string) ($filters['type'] ?? 'all');
+    $startDate = (string) ($filters['start_date'] ?? '');
+    $endDate = (string) ($filters['end_date'] ?? '');
+
+    if ($search !== '') {
+        $conditions[] = '(
+            description LIKE :search_description
+            OR category LIKE :search_category
+            OR account_name LIKE :search_account
+        )';
+
+        $searchValue = '%' . $search . '%';
+
+        $parameters['search_description'] = $searchValue;
+        $parameters['search_category'] = $searchValue;
+        $parameters['search_account'] = $searchValue;
     }
+
+    if (in_array($type, ['income', 'expense'], true)) {
+        $conditions[] = 'type = :type';
+        $parameters['type'] = $type;
+    }
+
+    if ($startDate !== '') {
+        $conditions[] = 'transaction_date >= :start_date';
+        $parameters['start_date'] = $startDate;
+    }
+
+    if ($endDate !== '') {
+        $conditions[] = 'transaction_date <= :end_date';
+        $parameters['end_date'] = $endDate;
+    }
+
+    $sql = sprintf(
+        'SELECT id, transaction_date, description, category,
+                account_name, type, amount
+         FROM transactions
+         WHERE %s
+         ORDER BY %s
+         LIMIT :limit OFFSET :offset',
+        implode(' AND ', $conditions),
+        $orderBy
+    );
+
+    $statement = $this->database->prepare($sql);
+
+    foreach ($parameters as $name => $value) {
+        $statement->bindValue(
+            ':' . $name,
+            $value,
+            $name === 'user_id' ? PDO::PARAM_INT : PDO::PARAM_STR
+        );
+    }
+
+    $statement->bindValue(':limit', $limit, PDO::PARAM_INT);
+    $statement->bindValue(':offset', $offset, PDO::PARAM_INT);
+    $statement->execute();
+
+    return $statement->fetchAll();
+}
+
+public function countByUser(
+    int $userId,
+    array $filters
+): int {
+    $conditions = ['user_id = :user_id'];
+
+    $parameters = [
+        'user_id' => $userId,
+    ];
+
+    $search = trim((string) ($filters['search'] ?? ''));
+    $type = (string) ($filters['type'] ?? 'all');
+    $startDate = (string) ($filters['start_date'] ?? '');
+    $endDate = (string) ($filters['end_date'] ?? '');
+
+    if ($search !== '') {
+        $conditions[] = '(
+            description LIKE :search_description
+            OR category LIKE :search_category
+            OR account_name LIKE :search_account
+        )';
+
+        $searchValue = '%' . $search . '%';
+
+        $parameters['search_description'] = $searchValue;
+        $parameters['search_category'] = $searchValue;
+        $parameters['search_account'] = $searchValue;
+    }
+
+    if (in_array($type, ['income', 'expense'], true)) {
+        $conditions[] = 'type = :type';
+        $parameters['type'] = $type;
+    }
+
+    if ($startDate !== '') {
+        $conditions[] = 'transaction_date >= :start_date';
+        $parameters['start_date'] = $startDate;
+    }
+
+    if ($endDate !== '') {
+        $conditions[] = 'transaction_date <= :end_date';
+        $parameters['end_date'] = $endDate;
+    }
+
+    $sql = sprintf(
+        'SELECT COUNT(*)
+         FROM transactions
+         WHERE %s',
+        implode(' AND ', $conditions)
+    );
+
+    $statement = $this->database->prepare($sql);
+    $statement->execute($parameters);
+
+    return (int) $statement->fetchColumn();
+}
 
     public function getTotals(int $userId): array
     {

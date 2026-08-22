@@ -118,3 +118,122 @@ th { background: #f7f8fa; font-weight: 700; }
     .transaction-form { grid-template-columns: 1fr; }
     .form-actions { grid-column: 1; }
 }
+
+.transaction-count {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.transaction-filters {
+    display: grid;
+    grid-template-columns:
+        minmax(220px, 1.5fr)
+        repeat(4, minmax(140px, 1fr))
+        auto;
+    gap: 14px;
+    align-items: end;
+    margin-bottom: 20px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.transaction-filters label {
+    display: grid;
+    gap: 7px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.reset-filter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.empty-table-row {
+    padding: 36px 16px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.empty-table-row strong,
+.empty-table-row span {
+    display: block;
+}
+
+.empty-table-row strong {
+    margin-bottom: 7px;
+    color: var(--text);
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    padding: 20px 10px 12px;
+}
+
+.page-link {
+    display: inline-flex;
+    min-width: 40px;
+    min-height: 38px;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 12px;
+    border: 1px solid #d4dae2;
+    border-radius: 8px;
+    background: #fff;
+    color: #334155;
+    text-decoration: none;
+}
+
+.page-link:hover {
+    border-color: #1976d2;
+    color: #1976d2;
+}
+
+.page-link.active {
+    border-color: #1976d2;
+    background: #1976d2;
+    color: #fff;
+}
+
+.page-link.disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+@media (max-width: 1250px) {
+    .transaction-filters {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 760px) {
+    .transaction-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-buttons {
+        width: 100%;
+    }
+
+    .filter-buttons .primary-btn,
+    .filter-buttons .secondary-btn {
+        flex: 1;
+    }
+
+    .pagination {
+        flex-wrap: wrap;
+    }
+}
