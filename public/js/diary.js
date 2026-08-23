@@ -130,6 +130,17 @@
             bootstrap.Modal.getOrCreateInstance(document.getElementById('diaryDestressModal')).show();
         }
 
+        $('[data-diary-attachment]').on('change', function () {
+            const file = this.files && this.files[0];
+            if (!file) return;
+
+            const extension = file.name.split('.').pop().toLowerCase();
+            if (!['jpg', 'jpeg', 'png', 'pdf'].includes(extension)) {
+                window.alert('Unsupported file format. Please select a JPG, JPEG, PNG or PDF file.');
+                this.value = '';
+            }
+        });
+
         $('#diarySearch').on('input', liveSearch);
         $('#moodFilter, #sortOrder').on('change', function () {
             if (this.id === 'sortOrder' && document.body.dataset.cookieConsent === 'accepted') {

@@ -71,7 +71,7 @@
                     <?php if ($oldAttachment !== null && $oldAttachment !== ''): ?>
                         <div class="mb-2"><a href="uploads/<?= rawurlencode(basename($oldAttachment)) ?>" target="_blank" rel="noopener"><i class="bi bi-paperclip me-1" aria-hidden="true"></i>View current attachment</a></div>
                     <?php endif; ?>
-                    <input class="form-control <?= isset($errors['file']) ? 'is-invalid' : '' ?>" type="file" id="diaryFile" name="file" accept=".jpg,.jpeg,.png,.pdf" data-diary-attachment>
+                    <input class="form-control <?= isset($errors['file']) ? 'is-invalid' : '' ?>" type="file" id="diaryFile" name="file" data-diary-attachment>
                     <div class="form-text"><?= $entryId > 0 ? 'Leave empty to keep the current file. ' : '' ?>Allowed: JPG, JPEG, PNG or PDF. Maximum 5 MB.</div>
                     <?php if (isset($errors['file'])): ?><div class="invalid-feedback"><?= htmlspecialchars($errors['file'], ENT_QUOTES, 'UTF-8') ?></div><?php endif; ?>
                 </div>
