@@ -37,6 +37,17 @@
                 <?= nl2br(htmlspecialchars((string) $entry['content'], ENT_QUOTES, 'UTF-8')) ?>
             </div>
 
+            <?php if (in_array($entry['mood'], ['Sad', 'Stressed'], true)): ?>
+                <aside class="diary-form-section diary-form-section-yellow mb-4" aria-labelledby="destressTitle">
+                    <h2 class="h5 fw-bold mb-2" id="destressTitle">Take a small break</h2>
+                    <p class="text-secondary mb-3">A simple activity may help you reset and feel more in control.</p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a class="btn btn-primary" href="exercise.php">🏃 Go to Exercise Tracker to Destress</a>
+                        <a class="btn btn-outline-primary" href="habit.php">🎯 Check Your Habits</a>
+                    </div>
+                </aside>
+            <?php endif; ?>
+
             <?php if ($attachment !== ''): ?>
                 <div class="mb-4">
                     <a class="btn btn-outline-secondary" href="uploads/<?= rawurlencode($attachment) ?>" target="_blank" rel="noopener">

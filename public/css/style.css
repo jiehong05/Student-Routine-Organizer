@@ -310,6 +310,35 @@ button:focus-visible {
     padding: clamp(1.25rem, 3vw, 2rem);
 }
 
+.dashboard-today-panel {
+    min-height: 280px;
+    padding: clamp(2rem, 4vw, 3rem);
+}
+
+.dashboard-today-items {
+    margin-top: 1.5rem;
+}
+
+.dashboard-today-item {
+    align-items: center;
+    color: var(--fittrack-ink);
+    display: flex;
+    flex: 1 1 250px;
+    font-size: 1rem;
+    font-weight: 700;
+    justify-content: center;
+    line-height: 1.5;
+    min-height: 76px;
+    padding: 1rem 1.25rem;
+    text-align: center;
+}
+
+.dashboard-today-item:hover,
+.dashboard-today-item:focus {
+    border-color: var(--fittrack-blue) !important;
+    color: var(--fittrack-blue-dark);
+}
+
 .dashboard-exercise-table {
     --bs-table-bg: transparent;
     color: var(--fittrack-muted);

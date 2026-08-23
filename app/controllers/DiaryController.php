@@ -24,6 +24,7 @@ final class DiaryController
     public function index(int $userId): void
     {
         $flash = pull_flash();
+        $showDestressPrompt = pull_open_modal() === 'diaryDestressModal';
 
         try {
             $summary = $this->summaryData($userId);
@@ -46,7 +47,7 @@ final class DiaryController
             'pageClass' => 'diary-page',
             'additionalScripts' => [
                 'https://code.jquery.com/jquery-3.7.1.min.js',
-                'public/js/diary.js?v=diary-ajax-1',
+                'public/js/diary.js?v=diary-ajax-2',
             ],
             'csrfToken' => csrf_token(),
             'flash' => $flash,
@@ -55,6 +56,7 @@ final class DiaryController
             'totalEntries' => $summary['totalEntries'],
             'moodCounts' => $summary['moodCounts'],
             'latestEntry' => $summary['latest'],
+            'showDestressPrompt' => $showDestressPrompt,
         ]);
     }
 
@@ -81,6 +83,9 @@ final class DiaryController
                         $userId,
                         $this->prepareForStorage($values, $attachmentName)
                     );
+                    if (in_array($values['mood'], ['Sad', 'Stressed'], true)) {
+                        set_open_modal('diaryDestressModal');
+                    }
                     set_flash('success', 'Diary entry created successfully.');
                     redirect('diary.php');
                 } catch (Throwable $exception) {
@@ -126,6 +131,9 @@ final class DiaryController
                         $this->removeAttachment($oldAttachment, true);
                     }
 
+                    if (in_array($values['mood'], ['Sad', 'Stressed'], true)) {
+                        set_open_modal('diaryDestressModal');
+                    }
                     set_flash('success', 'Diary entry updated successfully.');
                     redirect('diary.php');
                 } catch (Throwable $exception) {

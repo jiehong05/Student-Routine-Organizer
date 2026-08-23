@@ -20,6 +20,48 @@
         </div>
     </section>
 
+    <section class="py-4" aria-labelledby="todayOverviewTitle">
+        <div class="container">
+            <div class="dashboard-panel dashboard-today-panel">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <div>
+                        <p class="section-kicker mb-1">Daily progress</p>
+                        <h2 class="h2 fw-bold mb-0" id="todayOverviewTitle">Today's Overview</h2>
+                    </div>
+                    <span class="text-secondary small"><?= date('F j, Y') ?></span>
+                </div>
+
+                <?php if ($hasTodayRecords): ?>
+                    <div class="dashboard-today-items d-flex flex-wrap gap-3">
+                        <a class="dashboard-today-item rounded-4 bg-light border text-decoration-none" href="exercise.php">
+                            🏃 <?= (int) $todaySummary['exercise']['workouts'] ?> workouts
+                            · <?= number_format((float) $todaySummary['exercise']['duration']) ?> min
+                            · <?= (int) $todaySummary['exercise']['calories'] ?> kcal
+                        </a>
+                        <a class="dashboard-today-item rounded-4 bg-light border text-decoration-none" href="habit.php">
+                            🎯 <?= (int) $todaySummary['habits']['completed'] ?>/<?= (int) $todaySummary['habits']['total'] ?> habits done
+                        </a>
+                        <a class="dashboard-today-item rounded-4 bg-light border text-decoration-none" href="Money_Tracker.php">
+                            💰 Spent RM <?= number_format((float) $todaySummary['money']['expenses'], 2) ?>
+                            · Income RM <?= number_format((float) $todaySummary['money']['income'], 2) ?>
+                        </a>
+                        <a class="dashboard-today-item rounded-4 bg-light border text-decoration-none" href="diary.php">
+                            📖 Mood: <?= htmlspecialchars((string) ($todaySummary['mood'] ?? 'Not recorded'), ENT_QUOTES, 'UTF-8') ?>
+                        </a>
+                    </div>
+                <?php else: ?>
+                    <p class="text-secondary mb-3">No activities recorded yet today.</p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a class="btn btn-sm btn-primary" href="exercise.php">Add exercise</a>
+                        <a class="btn btn-sm btn-outline-primary" href="habit.php">Check habits</a>
+                        <a class="btn btn-sm btn-outline-primary" href="Money_Tracker.php">Add transaction</a>
+                        <a class="btn btn-sm btn-outline-primary" href="create_diary.php">Write diary</a>
+                    </div>
+                <?php endif; ?>
+            </div>
+        </div>
+    </section>
+
     <section class="dashboard-content-section pb-5" aria-labelledby="routineModulesTitle">
         <div class="container">
             <div class="mb-4">

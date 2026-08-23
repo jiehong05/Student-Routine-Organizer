@@ -7,6 +7,7 @@
 /** @var string $sortOrder */
 /** @var string $csrfToken */
 /** @var int $totalEntries */
+/** @var bool $showDestressPrompt */
 
 ?>
 <main class="diary-main py-5">
@@ -117,6 +118,25 @@
     </div>
 </main>
 
+<div class="modal fade" id="diaryDestressModal" tabindex="-1" aria-labelledby="diaryDestressTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow">
+            <div class="modal-header border-0 pb-0">
+                <h2 class="modal-title h4 fw-bold" id="diaryDestressTitle">Take a small break</h2>
+                <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body pt-3">
+                <p class="text-secondary">You recorded a difficult mood. A simple activity may help you reset and feel more in control.</p>
+                <div class="d-grid gap-2">
+                    <a class="btn btn-primary" href="exercise.php">🏃 Go to Exercise Tracker to Destress</a>
+                    <a class="btn btn-outline-primary" href="habit.php">🎯 Check Your Habits</a>
+                    <button class="btn btn-link text-secondary" type="button" data-bs-dismiss="modal">Maybe later</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <script>
 window.diaryConfig = <?= json_encode([
     'serverUrl' => 'diary_server.php',
@@ -124,5 +144,6 @@ window.diaryConfig = <?= json_encode([
     'sortOrder' => $sortOrder,
     'moods' => $moods,
     'moodCounts' => $moodCounts,
+    'showDestressPrompt' => $showDestressPrompt,
 ], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) ?>;
 </script>

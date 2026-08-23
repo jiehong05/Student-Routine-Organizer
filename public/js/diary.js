@@ -126,6 +126,10 @@
         initialiseChart();
         loadEntries(1);
 
+        if (config.showDestressPrompt) {
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('diaryDestressModal')).show();
+        }
+
         $('#diarySearch').on('input', liveSearch);
         $('#moodFilter, #sortOrder').on('change', function () {
             if (this.id === 'sortOrder' && document.body.dataset.cookieConsent === 'accepted') {

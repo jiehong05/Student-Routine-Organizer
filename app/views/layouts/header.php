@@ -20,7 +20,7 @@ $brandUrl = $authenticated ? 'dashboard.php' : 'index.php';
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link href="public/css/style.css?v=diary-pastel-2" rel="stylesheet">
+    <link href="public/css/style.css?v=dashboard-overview-2" rel="stylesheet">
     <?php foreach (($additionalStyles ?? []) as $stylesheet): ?>
         <link href="<?= htmlspecialchars($stylesheet, ENT_QUOTES, 'UTF-8') ?>" rel="stylesheet">
     <?php endforeach; ?>
