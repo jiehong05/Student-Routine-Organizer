@@ -5,10 +5,7 @@ const money = (value) => '$' + Number(value).toLocaleString(undefined, {
   maximumFractionDigits: 2
 });
 
-
-// ======================================================
 // CATEGORY SETTINGS
-// ======================================================
 
 const categories = {
   income: [
@@ -75,10 +72,6 @@ function populateCategory(selectElement, type, selectedValue = '') {
     selectElement.appendChild(option);
   });
 
-
-  // If editing an old transaction with a category
-  // that is not inside our predefined category list,
-  // keep the old value available.
   if (
     selectedValue &&
     !categoryList.includes(selectedValue)
@@ -94,10 +87,7 @@ function populateCategory(selectElement, type, selectedValue = '') {
   }
 }
 
-
-// ======================================================
 // ADD TRANSACTION CATEGORY
-// ======================================================
 
 const addType = document.getElementById('addType');
 const addCategory = document.getElementById('addCategory');
@@ -122,10 +112,7 @@ if (addType && addCategory) {
   });
 }
 
-
-// ======================================================
 // EDIT TRANSACTION CATEGORY
-// ======================================================
 
 const editType = document.getElementById('editType');
 const editCategory = document.getElementById('editCategory');
@@ -143,10 +130,7 @@ if (editType && editCategory) {
 
 }
 
-
-// ======================================================
 // LINE CHART
-// ======================================================
 
 const lineCtx = document.getElementById('incomeExpenseChart');
 
@@ -257,10 +241,7 @@ if (lineCtx && window.Chart) {
 
 }
 
-
-// ======================================================
 // EXPENSE PIE CHART
-// ======================================================
 
 const pieCtx = document.getElementById('expenseChart');
 
@@ -329,10 +310,7 @@ if (pieCtx && window.Chart) {
 
 }
 
-
-// ======================================================
 // CATEGORY BREAKDOWN LIST
-// ======================================================
 
 const categoryList = document.getElementById('categoryList');
 
@@ -391,11 +369,6 @@ if (categoryList) {
 
 }
 
-
-// ======================================================
-// MODAL FUNCTIONS
-// ======================================================
-
 function openModal(id) {
 
   const modal =
@@ -433,10 +406,7 @@ function closeModal(id) {
 
 }
 
-
-// ======================================================
 // OPEN ADD MODAL
-// ======================================================
 
 document
   .getElementById('openAddModal')
@@ -460,10 +430,7 @@ document
     }
   );
 
-
-// ======================================================
 // CLOSE MODAL BUTTON
-// ======================================================
 
 document
   .querySelectorAll('[data-close]')
@@ -505,10 +472,7 @@ document
 
   });
 
-
-// ======================================================
 // EDIT TRANSACTION
-// ======================================================
 
 document
   .querySelectorAll('.edit-btn')
@@ -536,16 +500,11 @@ document
           .value =
           btn.dataset.description;
 
-
-        // IMPORTANT:
-        // Set type first
         document
           .getElementById('editType')
           .value =
           btn.dataset.type;
 
-
-        // Then generate category
         populateCategory(
           document.getElementById('editCategory'),
           btn.dataset.type,
@@ -572,10 +531,7 @@ document
 
   });
 
-
-// ======================================================
 // ESCAPE HTML
-// ======================================================
 
 function escapeHtml(value) {
 

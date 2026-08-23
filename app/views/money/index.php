@@ -95,7 +95,6 @@ $formatMoney = static function (float $value): string {
                     <h3>Monthly Income vs. Expenses</h3>
                     <div class="mini-controls">
                         <span class="pill active">Income</span>
-                        <!-- <span class="pill">6 months</span> -->
                     </div>
                 </div>
                 <div class="chart-wrap line-wrap"><canvas id="incomeExpenseChart"></canvas></div>
